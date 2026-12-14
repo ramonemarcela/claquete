@@ -132,6 +132,34 @@ mark{background:light-dark(#f6e6c4,#4a3a1c);color:inherit;padding:1px 3px;border
 .takes{font-size:13px;color:var(--car);font-weight:700;margin-top:8px}
 .pend{margin-top:10px;background:light-dark(#f8efe3,#24170f);border-radius:12px;padding:10px;font-size:14px}
 .pend ul{margin:6px 0 10px;padding-left:18px;word-break:break-all}
+.pend .pt{font-weight:700;margin-bottom:8px}
+.okbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;background:#16A34A;color:#fff;font-weight:700;font-size:18px;border-radius:16px;box-shadow:0 4px 14px rgba(22,163,74,.35)}
+.okbtn:active{transform:scale(.97);background:#15803D}
+.fname{font-size:12px;color:var(--soft);text-align:center;margin:6px 0 10px;word-break:break-all}
+.pend .acts{justify-content:center}
+.item.next{border:2px solid #16A34A;animation:pulso 1.2s ease-out 2}
+.item.next::before{content:"👉 Próxima tarefa";display:block;font-size:12px;font-weight:700;color:#16A34A;margin-bottom:6px}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(22,163,74,.5)}100%{box-shadow:0 0 0 14px rgba(22,163,74,0)}}
+.item.flash{animation:ok .6s ease-out}
+@keyframes ok{0%{background:#dcfce7}100%{background:var(--card)}}
+.q{display:inline-grid;place-items:center;width:24px;height:24px;min-height:24px;border-radius:50%;background:var(--chip);color:var(--car);font-size:13px;font-weight:700;padding:0;margin-left:6px;vertical-align:middle;position:relative}
+.q::after{content:"";position:absolute;inset:-10px}
+header .q{background:#5a3a28;color:var(--gold2)}
+.prize .q{background:#DCC5B0;color:#3B2418;margin:0}
+#sheet{position:fixed;inset:0;background:rgba(20,12,8,.55);z-index:15;display:none;align-items:flex-end}
+#sheet.on{display:flex}
+#sheet .sb{background:var(--card);color:var(--ink);width:100%;max-width:640px;margin:0 auto;border-radius:22px 22px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom))}
+#sheet h3{font-size:21px;margin-bottom:8px}
+#sheet p{margin:0 0 10px}
+#sheet .btn{width:100%;margin-top:6px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 8px;padding:0 14px}
+.faq summary{color:var(--ink);font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px;padding:12px 0}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";color:var(--car)}
+.faq details[open] summary::after{content:"−"}
+.faq ol,.faq ul{margin:0 0 12px;padding-left:22px}.faq li{margin-bottom:6px}
+.faq p{margin:0 0 12px}
+.faq h3{font-size:17px;color:var(--car);margin:18px 0 8px}
 </style>
 
 <style>
@@ -218,6 +246,7 @@ details.rot[open]>summary::after{content:"Fechar ▴"}
 </style>
 <div id="prompt" role="dialog" aria-label="Texto em tela cheia"><div class="pbar"><b id="promptT"></b><button data-fs="-1" aria-label="Letra menor">A−</button><button data-fs="1" aria-label="Letra maior">A+</button><button data-pclose="1" aria-label="Fechar">✕</button></div><div class="ptxt" id="promptX"></div><div class="phint">Leia daqui enquanto grava. Para gravar a voz no computador, abra a Claquete no PC e use esta tela.</div></div>
 <div class="toast" id="toast" role="status"></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT"><div class="sb"><h3 id="sheetT"></h3><div id="sheetX"></div><button class="btn" data-sclose="1">Entendi</button></div></div>
 <input type="file" id="fileIn" hidden>
 <input type="file" id="lookIn" accept="image/*" capture="environment" hidden>
 
@@ -280,7 +309,7 @@ function currentWeek(){const done=D.available.filter(n=>spPct("s"+n)<100);return
 /* notificações: atrasos, prazos chegando, posts perto, notas da semana, oportunidades e dica do dia */
 const addD=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
 const diffD=(a,b)=>Math.round((parse(a)-parse(b))/864e5);
-const DICAS=["Ligue o timer: 20 minutos e pare quando tocar. Feito vale mais que perfeito.","Já que vai vestir um look, grave tudo dele de uma vez: use as Tarefas por tipo.","Grave cada cena 2 vezes e siga em frente. A segunda quase sempre fica melhor.","Luz da janela de frente ou de lado. Celular em pé, lente limpa.","Sem silêncio em casa? Faça as tarefas sem fala: ninguém ouve o som.","Narração rende mais de uma vez só: todas juntas, num canto quieto.","Uma missão por vez. Terminou? Comemore o coração antes da próxima.","Cansada? Escolha a tarefa mais curta da lista. Começar é o que importa."];
+const DICAS=["Ligue o timer: 20 minutos e pare quando tocar. Feito vale mais que perfeito.","Já que vai vestir um look, grave tudo dele de uma vez: use as Tarefas por tipo.","Grave cada cena 2 vezes e siga em frente. A segunda quase sempre fica melhor.","Luz da janela de frente ou de lado. Celular em pé, lente limpa.","Sem silêncio em casa? Faça as tarefas sem fala: ninguém ouve o som.","Narração rende mais de uma vez só: todas juntas, num canto quieto.","Uma missão por vez. Terminou? Comemore o coração antes da próxima.","Cansada? Escolha a tarefa mais curta da lista. Começar é o que importa.","Ficou em dúvida em alguma tela? Toque no ❓ lá em cima ou no ? ao lado de cada parte.","Quer o vídeo direto no Drive? Depois de gravar, toque em 📤 Compartilhar e escolha a pasta."];
 function notifs(){
   const L=[],doy=Math.floor((parse(TODAY)-new Date(parse(TODAY).getFullYear(),0,0))/864e5);
   D.available.forEach(n=>{const G=D.gincanas[n],sp="s"+n;if(!G)return;
@@ -309,8 +338,10 @@ const naoVistas=()=>notifs().filter(x=>!vistas.includes(x.id)).length;
 function notifPage(){const L=notifs(),h=L.map(x=>`<button class="ntf ${x.tipo} ${vistas.includes(x.id)?"":"nova"}" ${x.go?`data-m="${x.go}"`:x.goTab?`data-tab="${x.goTab}"`:"disabled"}><span class="ni">${x.ico}</span><span><b>${esc(x.t)}</b>${x.sub?`<span class="meta">${esc(x.sub)}</span>`:""}</span></button>`).join("");
   vistas=[...new Set(vistas.concat(L.map(x=>x.id)))].slice(-300);try{localStorage.setItem("claquete.vistas",JSON.stringify(vistas))}catch(e){}
   return `<button class="back" data-back="1">← Voltar</button><h2 class="sec">🔔 Notificações</h2><p class="lhint">Atrasos, prazos chegando, posts perto e uma dica por dia. Toque para ir direto.</p>${h}`}
-const BRAND_=()=>{const n=naoVistas();return `<div class="topbar"><div class="brand">🎬 Claquete <span>· Marcela</span></div><div class="tops"><button class="bell" data-notif="1" aria-label="Notificações${n?": "+n+" novas":""}">🔔${n?`<i>${n}</i>`:""}</button><button class="avatar" data-conta="1" aria-label="Sua conta">M</button></div></div>`};
+const BRAND_=()=>{const n=naoVistas();return `<div class="topbar"><div class="brand">🎬 Claquete <span>· Marcela</span></div><div class="tops"><button class="bell" data-ajuda="1" aria-label="Ajuda">❓</button><button class="bell" data-notif="1" aria-label="Notificações${n?": "+n+" novas":""}">🔔${n?`<i>${n}</i>`:""}</button><button class="avatar" data-conta="1" aria-label="Sua conta">M</button></div></div>`};
 let view={tab:"agora",week:currentWeek()},pending={};
+try{const v=JSON.parse(sessionStorage.getItem("claquete.view")||"null");if(v&&v.tab){if(v.sp&&!SPACES[v.sp])throw 0;if(v.m&&!(SPACES[v.sp]&&SPACES[v.sp].missions.some(x=>x.n===v.m)))throw 0;view=v}}catch(e){}
+const VOLTA_Y=+(sessionStorage.getItem("claquete.y")||0);
 
 function head(){
   let w,space,html;
@@ -318,9 +349,9 @@ function head(){
     const p=spPct("banco"),full=D.banco.missions.filter(m=>mPct("banco",m)===100).length,S=st("banco");
     html=BRAND_()+`<div class="season"><span>🗂 Serve o ano inteiro</span></div><small>REPOSITÓRIO LIVRE</small><h1>Repositório livre</h1>
     <div class="sub">Tarefas que servem o ano inteiro, e as que você mesma criar. Cada tema é uma missão de 20 minutos, sem pressa.</div>
-    <div class="mode">🎮 GINCANA DO REPOSITÓRIO</div><div class="bar">${D.banco.missions.map((m,i)=>i<full?"❤️":"🤍").join("")}</div>
+    <div class="mode">🎮 GINCANA DO REPOSITÓRIO${Q("coracoes")}</div><div class="bar">${D.banco.missions.map((m,i)=>i<full?"❤️":"🤍").join("")}</div>
     <div class="pct"><div class="track"><div class="fill" style="width:${p}%"></div></div><b>${p===100?"100% · Repositório com bossa! ✨":p+"%"}</b></div>
-    <div class="prize">🎁<input data-prize="banco" value="${esc(S.prize||"")}" placeholder="Prêmio do mês (vocês escolhem)" aria-label="Prêmio do mês"></div>`;
+    <div class="prize">🎁<input data-prize="banco" value="${esc(S.prize||"")}" placeholder="Prêmio do mês (vocês escolhem)" aria-label="Prêmio do mês">${Q("premio")}</div>`;
   }else{
     const n=view.week;w=weekOf(n);const sp="s"+n,G=D.gincanas[n];
     const season=BRAND_()+`<div class="season"><span>${SEASON[w.season]||"☀️"} ${esc(w.fase)}</span><span>🗓 ${esc(w.month)}</span></div>`;
@@ -328,9 +359,9 @@ function head(){
     if(G){const S=st(sp),p=spPct(sp),full=G.missions.filter(m=>mPct(sp,m)===100).length;
       html=season+`<small>SEMANA ${n} · POSTS DE ${br(w.start)} A ${br(w.end)}${n===currentWeek()?" · ESTA SEMANA":""}</small><h1>${esc(w.mote)}</h1>
       <div class="sub">${esc(G.gravar)}</div>
-      <div class="mode">🎮 GINCANA DA SEMANA</div><div class="bar">${G.missions.map((m,i)=>i<full?"❤️":"🤍").join("")}</div>
+      <div class="mode">🎮 GINCANA DA SEMANA${Q("coracoes")}</div><div class="bar">${G.missions.map((m,i)=>i<full?"❤️":"🤍").join("")}</div>
       <div class="pct"><div class="track"><div class="fill" style="width:${p}%"></div></div><b>${p===100?"100% · Semana com bossa! ✨":p+"%"}</b></div>
-      <div class="prize">🎁<input data-prize="${sp}" value="${esc(S.prize||"")}" placeholder="Prêmio da semana (vocês escolhem)" aria-label="Prêmio da semana"></div>`;
+      <div class="prize">🎁<input data-prize="${sp}" value="${esc(S.prize||"")}" placeholder="Prêmio da semana (vocês escolhem)" aria-label="Prêmio da semana">${Q("premio")}</div>`;
     }else html=season+`<small>SEMANA ${n} · ${br(w.start)} A ${br(w.end)}</small><h1>${esc(w.mote)}</h1><div class="sub">⏳ Aguardando: a gincana desta semana ainda vai chegar.</div>`;
     html+=`<div class="wknav"><button data-w="${prev??""}" ${prev==null?"disabled":""}>← ${prev!=null?"Semana "+prev:"Antes"}</button><button data-w="${next??""}" ${next==null?"disabled":""}>${next!=null?"Semana "+next:"Em breve"} →</button></div>`;
   }
@@ -342,11 +373,11 @@ function missionCards(sp,list){return list.map(m=>{const p=mPct(sp,m),L=LOOKS[m.
     <div class="thumb">${lookThumb(sp,m.lookKey)}</div>
     <div><h3>${sp==="banco"?"":m.n+". "}${esc(m.title)}</h3>
       <div class="meta">⏱ ${esc(m.dur)} · ${m.items.length} ${m.items.length>1?"tarefas":"tarefa"}${m.prazo?" · prazo: "+esc(m.prazo):""} · ${L.ico} ${esc(L.name)}</div>
-      <div class="falta">${p===100?"Tudo feito ❤️":(p?"Falta: ":"")+f}</div></div>
+      <div class="falta">${p===100?"Tudo feito ❤️":(p?"Falta: ":"")+f}</div>${m.estacao&&m.estacao===ESTACAO?`<span class="chip">🌟 É a estação de agora</span>`:""}</div>
     <div class="ring" style="--p:${p}"><span>${p===100?"❤️":p+"%"}</span></div></button>`}).join("")}
 function lotes(sp){
   const tot=falta(sp,ALL[sp].map(x=>x.it));const keys=[...new Set(SPACES[sp].missions.map(m=>m.lookKey))];
-  return `<h2 class="sec">Tarefas por tipo</h2><p class="lhint">Cada missão é feita de tarefas. Escolha um tipo ou um look e veja todas as tarefas que faltam dele, de todas as missões juntas.</p>
+  return `<h2 class="sec">Tarefas por tipo${Q("tipos")}</h2><p class="lhint">Cada missão é feita de tarefas. Escolha um tipo ou um look e veja todas as tarefas que faltam dele, de todas as missões juntas.</p>
   <div class="lotes">${ORDER.filter(k=>ALL[sp].some(x=>catOf(x.it)===k)).map(k=>`<button class="lote ${tot[k]?"":"zero"}" data-l="${sp}|c:${k}"><b>${tot[k]||0}</b>${CAT[k].i} ${tot[k]===1?CAT[k].one:CAT[k].many}</button>`).join("")}</div>
   <div class="lotes" style="margin-top:8px">${keys.filter(k=>k!=="voz").map(k=>{const n=ALL[sp].filter(x=>x.m.lookKey===k&&!isDone(sp,x.it.code)).length,L=LOOKS[k]||LOOKS.dia;return `<button class="lote ${n?"":"zero"}" data-l="${sp}|l:${k}"><b>${n}</b>${L.ico} ${esc(L.name)}</button>`}).join("")}</div>`;
 }
@@ -355,7 +386,7 @@ function agora(){
   if(!G){const w=weekOf(n);return `<h2 class="sec">⏳ Aguardando</h2><p>A gincana da Semana ${n} ainda não foi liberada. O tema vai ser <b>${esc(w.mote)}</b> (${esc(w.month)}).</p>${w.marcos?`<p class="meta">Marcos da semana: ${esc(w.marcos)}</p>`:""}<button class="btn" data-w="${currentWeek()}">Voltar para a semana atual</button>`}
   const S=st(sp);
   const RS=R.semanas[n]||{};
-  return (RS.intro?rotBox("📖 "+esc(RS.intro.title),RS.intro.md):"")+(RS.stories?rotBox("📱 "+esc(RS.stories.title),RS.stories.md):"")+lotes(sp)+`<h2 class="sec">Missões</h2>`+missionCards(sp,G.missions)+
+  return (RS.intro?rotBox("📖 "+esc(RS.intro.title),RS.intro.md):"")+(RS.stories?rotBox("📱 "+esc(RS.stories.title),RS.stories.md):"")+lotes(sp)+`<h2 class="sec">Missões${Q("prazos")}</h2>`+missionCards(sp,G.missions)+
   `<h2 class="sec">🎁 Bônus da semana</h2><div class="bonus">`+G.bonus.map((b,i)=>`<label><input type="checkbox" data-b="${sp}|${i}" ${S.bonus[i]?"checked":""}><span><b>${esc(b.when)}</b> · ${esc(b.text)}</span></label>`).join("")+`</div>
   <p class="note">Tudo fica guardado só neste celular. Os arquivos salvos vão para a pasta Downloads, já com o nome certo.</p>`;
 }
@@ -366,8 +397,14 @@ function addForm(){
   <div class="grp">2. Título</div><input class="fld" id="novaT" maxlength="60" placeholder="Ex.: Mãos abrindo a caixa de bijus" value="${esc(nova.t||"")}">
   <div class="grp">3. Detalhes <span class="meta">(opcional)</span></div><textarea class="fld" id="novaD" rows="5" placeholder="O roteiro, o texto da narração entre aspas, o look, o lugar…">${esc(nova.d||"")}</textarea>
   <div class="acts" style="margin-top:14px"><button class="btn" data-salvanova="1">💾 Salvar tarefa</button><button class="btn2" data-back="1">Cancelar</button></div>`}
-function banco(){return `<button class="btn" style="width:100%;margin-top:4px" data-nova="1">＋ Adicionar tarefa</button>`+lotes("banco")+`<h2 class="sec">Temas</h2>`+missionCards("banco",D.banco.missions)+`<p class="note">As tarefas do repositório servem o ano inteiro: o Claude usa estas antes de pedir cena nova numa semana. As tarefas que você criar ficam guardadas neste celular.</p>`}
+function banco(){return `<button class="btn" style="width:100%;margin-top:4px" data-nova="1">＋ Adicionar tarefa</button><button class="btn2" style="width:100%;margin-top:8px" data-rl="1">👗 Tarefas real life de um look</button>`+lotes("banco")+`<h2 class="sec">Temas</h2>`+missionCards("banco",D.banco.missions)+`<p class="note">As tarefas do repositório servem o ano inteiro: o Claude usa estas antes de pedir cena nova numa semana. As tarefas que você criar ficam guardadas neste celular.</p>`}
 const slug=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,32)||"tarefa";
+const ESTACAO=(()=>{const md=TODAY.slice(5);return md>="12-21"||md<"03-21"?"verao":md<"06-21"?"outono":md<"09-23"?"inverno":"primavera"})();
+function rlForm(){const MO=(D.modelos&&D.modelos.reallife)||{tarefas:[],sobre:""};
+  return `<button class="back" data-back="1">← Voltar</button><div class="look solo"><div><small>REPOSITÓRIO LIVRE</small><h2>👗 Real life de um look</h2><p>${esc(MO.sobre)} Escreva o nome do look e a Claquete cria ${MO.tarefas.length} tarefas para você gravar quando estiver usando.</p></div></div>
+  <div class="grp">Nome do look</div><input class="fld" id="rlN" maxlength="40" placeholder="Ex.: Vida 1 · Camisa no café">
+  <div class="grp">Vai criar:</div><ul>${MO.tarefas.map(t=>`<li>🔇 ${esc(t.desc)}${t.banco?" · ♻️":""}</li>`).join("")}</ul>
+  <div class="acts" style="margin-top:14px"><button class="btn" data-rlsave="1">✨ Criar as tarefas</button><button class="btn2" data-back="1">Cancelar</button></div>`}
 let fbOpen=null,fbNota=null;
 function fbForm(n){const f=st("s"+n).fb||{};const nota=fbNota??f.nota;
   return `<div class="fb"><b>Como foi a Semana ${n}?</b><div class="notas">${[0,1,2,3,4,5].map(v=>`<button class="nota ${nota===v?"pick":""}" data-nota="${v}" aria-pressed="${nota===v}">${v}</button>`).join("")}</div>
@@ -412,6 +449,44 @@ function cal(){
   <p class="legend">🎬 Reel · 🖼 Carrossel · 💍 Quinta da Bossa · 👗 Look com Bossa · 💬 Conexão · 🤍 Camisa · 🎞 Reel não falado · esmaecido = aguardando</p>`;
 }
 
+/* ajuda: dicas "?" e perguntas frequentes */
+const Q=k=>`<button class="q" data-q="${k}" aria-label="O que é isso?">?</button>`;
+const TIPS={
+ coracoes:["Corações e porcentagem","<p>Cada coração é uma missão. Ele fica vermelho ❤️ quando você termina <b>todas</b> as tarefas daquela missão.</p><p>A porcentagem é quanto da semana já foi feito, contando todas as tarefas juntas.</p>"],
+ premio:["Prêmio","<p>Vocês combinam um prêmio e escrevem aqui. Quando a barra chegar a 100%, o prêmio é seu. 🎁</p><p>Pode ser um café, um passeio, um docinho… vocês escolhem.</p>"],
+ tipos:["Tarefas por tipo","<p>Junta as tarefas que faltam de <b>todas</b> as missões, separadas por tipo (sem fala, falas, narrações…) ou por look.</p><p>Serve para economizar tempo: vestiu o look? Grave tudo dele de uma vez. Achou um canto quieto? Faça todas as narrações juntas.</p>"],
+ banco:["♻️ Vai pro banco","<p>Esta cena também serve para outros vídeos do ano. Depois de usada no post, ela fica guardada no repositório e a gente reaproveita.</p><p>Por isso vale capricho: luz boa e celular firme.</p>"],
+ prazos:["Prazos","<p>Cada missão tem um dia para ficar pronta, para dar tempo de editar antes do post.</p><p>O 🔔 lá em cima avisa quando o prazo está chegando ou se alguma passou. Passou do prazo? Tudo bem: faça assim que der, ela continua valendo.</p>"]};
+const FAQ=[
+ ["Gravar",[
+  ["Como eu gravo uma tarefa?","<ol><li>Toque numa <b>missão</b>.</li><li>Na tarefa, toque em <b>🎥 Gravar</b> (ou 🎙️ Gravar voz, 📷 Tirar foto).</li><li>A câmera abre. Grave e confirme no ✓ da câmera.</li><li>De volta à Claquete, toque no botão verde <b>✓ Concluir tarefa</b>.</li></ol><p>Pronto: o arquivo vai para a pasta Downloads já com o nome certo, e a tarefa ganha um ❤️.</p>"],
+  ["Já gravei antes, com a câmera do celular","<p>Toque em <b>🖼 Da galeria</b>, escolha o vídeo e depois toque em <b>✓ Concluir tarefa</b>. Dá para escolher vários de uma vez.</p>"],
+  ["Gravei errado. Como regravo?","<p>É só gravar de novo na mesma tarefa. A Claquete guarda as duas: a segunda vai com <b>_2</b> no fim do nome, a terceira com <b>_3</b>. Na edição a gente escolhe a melhor.</p>"],
+  ["Marquei sem querer, ou fiz fora do app","<p>Toque no coração da tarefa: 🤍 vira ❤️ (feito) e ❤️ vira 🤍 (desfaz). Não apaga nenhum arquivo.</p>"],
+  ["Como leio o texto enquanto gravo?","<p>Nas falas e narrações, toque em <b>📜 Ler em tela cheia</b>. Use <b>A+</b> e <b>A−</b> para mudar o tamanho da letra e <b>✕</b> para fechar.</p>"],
+  ["Onde vejo o roteiro do post?","<p>Dentro da missão, ou num dia do <b>📅 Calendário</b>, toque em <b>📖 Ver o roteiro</b>. Ele abre com as cenas, as falas, o texto na tela e a legenda.</p>"]]],
+ ["Arquivos",[
+  ["Onde ficam os vídeos que eu salvei?","<ol><li>Abra o app <b>Meus Arquivos</b> do Samsung.</li><li>Toque em <b>Downloads</b>.</li><li>Os arquivos estão lá, com nomes como <b>1223_teaser_vinheta.mp4</b>.</li></ol><p>O vídeo original também continua na Galeria.</p>"],
+  ["Como mando direto para o Drive?","<ol><li>Depois de gravar, toque em <b>📤 Compartilhar</b> (aparece junto do botão verde e também na tarefa já concluída).</li><li>Escolha <b>Drive</b> (ou WhatsApp, e-mail…).</li><li>No Drive, escolha a pasta e toque em <b>Salvar</b>.</li></ol><p>O nome certo vai junto. A cópia em Downloads continua lá.</p>"]]],
+ ["Organização",[
+  ["O que são missões e tarefas?","<p>A <b>missão</b> é um bloco de gravação, com um look e um tempo (ex.: 25 min). Ela é feita de várias <b>tarefas</b>: cada cena, fala ou foto é uma tarefa.</p><p>Terminou todas as tarefas? A missão vira um ❤️ na barra.</p>"],
+  ["Corações, porcentagem e prêmio",TIPS.coracoes[1]+TIPS.premio[1]],
+  ["Tarefas por tipo",TIPS.tipos[1]],
+  ["O que é ♻️ vai pro banco?",TIPS.banco[1]],
+  ["Como crio uma tarefa minha?","<ol><li>Vá em <b>🗂 Repositório</b>.</li><li>Toque em <b>＋ Adicionar tarefa</b>.</li><li>Escolha o tipo, escreva um título curto e, se quiser, os detalhes.</li><li>Toque em <b>💾 Salvar tarefa</b>.</li></ol><p>Ela aparece em <b>✍️ Minhas tarefas</b>. Para apagar, toque em 🗑 duas vezes.</p>"],
+  ["Tarefas real life de um look","<p>No <b>🗂 Repositório</b>, toque em <b>👗 Tarefas real life de um look</b>, escreva o nome do look e a Claquete cria 5 tarefas para gravar quando você estiver usando a peça de verdade: chegando, em movimento, um detalhe, vivendo o momento e um take coringa.</p>"],
+  ["Temas das estações","<p>No Repositório há um tema para cada estação (verão, outono, inverno, primavera). A que está acontecendo agora ganha a etiqueta <b>🌟 É a estação de agora</b>. Grave cada uma durante a própria estação.</p>"],
+  ["Como dou nota para a semana?","<ol><li>Vá em <b>🗓 Semanas</b>.</li><li>Na semana, toque em <b>📝 Como foi?</b>.</li><li>Escolha uma nota de 0 a 5, escreva uma palavra e toque em <b>💾 Guardar</b>.</li></ol>"],
+  ["O que é cada aviso do 🔔?","<ul><li>⏰ <b>Passou do prazo</b>: uma missão atrasou.</li><li>🔔 / 🗓 <b>Prazo chegando</b>: hoje, amanhã ou em 2 dias.</li><li>🎬 <b>Post perto</b>: um post dos próximos 3 dias ainda tem tarefa para gravar.</li><li>📝 <b>Como foi?</b>: a semana acabou e falta a sua nota.</li><li>✨ <b>Oportunidade</b>: falta pouco para completar um tema do repositório.</li><li>💡 <b>Dica do dia</b>.</li></ul><p>Toque no aviso para ir direto.</p>"]]],
+ ["Problemas",[
+  ["Apareceu a versão antiga","<p>Feche a Claquete (arraste para cima e tire da lista de apps abertos) e abra de novo. Precisa de internet nessa hora.</p>"],
+  ["A câmera abriu e, quando voltei, a tela mudou","<p>A Claquete volta para a mesma missão. Se o botão verde não aparecer, o celular fechou o app enquanto a câmera estava aberta: use <b>🖼 Da galeria</b> e escolha o vídeo que acabou de gravar.</p>"],
+  ["Esqueci a senha","<p>Chame o Ramon. 💗 A senha só é pedida uma vez em cada celular.</p>"]]]];
+function ajudaPage(){
+  return `<button class="back" data-back="1">← Voltar</button><h2 class="sec">❓ Ajuda</h2><p class="lhint">Toque numa pergunta para ver a resposta. Os botões com <b>?</b> espalhados pelo app explicam cada parte.</p><div class="faq">`+
+  FAQ.map(([g,L])=>`<h3>${g}</h3>`+L.map(([q,a])=>`<details><summary>${q}</summary>${a}</details>`).join("")).join("")+
+  `</div><p class="note">Claquete v${esc(D.versao||"")} · Não achou? Chame o Ramon.</p>`}
+
 /* roteiros: markdown simples -> html */
 function inl(t){return esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(^|[^*])\*([^*]+?)\*/g,"$1<i>$2</i>").replace(/`(.+?)`/g,"<code>$1</code>")}
 function md(src){
@@ -439,12 +514,13 @@ function prompter(sp,code){const it=byCode(sp,code).it;$("promptT").textContent=
 function itemHTML(sp,it){
   const k=catOf(it),S=st(sp),t=S.takes[it.code]||0,ok=!!S.done[it.code],pd=pending[sp+"|"+it.code],c=esc(sp+"|"+it.code),pl=postLabel(it.code);
   const lab=k==="narr"?"🎙️ Gravar voz":k==="foto"?"📷 Tirar foto":"🎥 Gravar";
-  return `<div class="item ${ok?"ok":""}"><div class="ihead"><div><div class="code">${CAT[k].i} ${k==="check"?"tarefa":esc(it.code)}${it.banco?" · ♻️ vai pro banco":""}${pl&&k!=="check"?" · 📅 "+esc(pl):""}</div><div class="desc">${it.title?`<b>${esc(it.title)}</b>${it.desc?"<br>":""}`:""}${hl(it.desc||"")}</div></div>
+  return `<div class="item ${ok?"ok":""}" data-id="${c}"><div class="ihead"><div><div class="code">${CAT[k].i} ${k==="check"?"tarefa":esc(it.code)}${it.banco?" · ♻️ vai pro banco"+Q("banco"):""}${pl&&k!=="check"?" · 📅 "+esc(pl):""}</div><div class="desc">${it.title?`<b>${esc(it.title)}</b>${it.desc?"<br>":""}`:""}${hl(it.desc||"")}</div></div>
     <button class="tick" data-t="${c}" aria-label="${ok?"Desmarcar":"Marcar como feito"}">${ok?"❤️":"🤍"}</button></div>
     ${k==="check"?"":`<div class="acts"><button class="btn" data-c="${c}">${lab}</button><button class="btn2" data-g="${c}">🖼 Da galeria</button>${k==="narr"||k==="fala"?`<button class="btn3" data-pr="${c}">📜 Ler em tela cheia</button>`:""}</div>`}
     ${t?`<div class="takes">${t} ${t>1?"tentativas salvas":"tentativa salva"}</div>`:""}
     ${it.mine?`<div style="margin-top:8px"><button class="btn3" data-del="${c}">${apagar===it.code?"Toque de novo para apagar":"🗑 Apagar tarefa"}</button></div>`:""}
-    ${pd?`<div class="pend">Vai salvar como:<ul>${pd.map(f=>`<li>${esc(f.name)}</li>`).join("")}</ul><button class="btn" data-s="${c}">💾 Salvar com o nome certo</button> <button class="btn2" data-x="${c}">Cancelar</button></div>`:""}
+    ${pd?`<div class="pend" id="pend-${c}"><div class="pt">${pd.length>1?pd.length+" arquivos prontos":"Gravou? Agora é só concluir 👇"}</div><button class="okbtn" data-s="${c}">✓ Concluir tarefa</button><div class="fname">${pd.map(f=>esc(f.name)).join(" · ")}</div><div class="acts">${PODE_SH?`<button class="btn2" data-sh="${c}">📤 Compartilhar</button>`:""}<button class="btn3" data-x="${c}">Cancelar</button></div></div>`
+      :(RECENTES[sp+"|"+it.code]&&PODE_SH?`<div class="acts" style="margin-top:8px"><button class="btn3" data-sh="${c}">📤 Compartilhar (Drive, WhatsApp…)</button></div>`:"")}
   </div>`;
 }
 function lookCard(sp,k,small,title,extra){const L=LOOKS[k]||LOOKS.dia;
@@ -471,9 +547,10 @@ function render(){
   head();
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===view.tab));
   let h;
-  if(view.notif)h=notifPage();else if(view.add)h=addForm();else if(view.m)h=mission(view.sp,view.m);else if(view.l)h=batch(view.sp,view.l);
+  if(view.notif)h=notifPage();else if(view.ajuda)h=ajudaPage();else if(view.rl)h=rlForm();else if(view.add)h=addForm();else if(view.m)h=mission(view.sp,view.m);else if(view.l)h=batch(view.sp,view.l);
   else h=view.tab==="banco"?banco():view.tab==="cal"?cal():view.tab==="semanas"?semanas():agora();
   $("main").innerHTML=h;
+  try{const{tab,week,sp,m,l}=view,f=view.from?{tab:view.from.tab,week:view.from.week}:undefined;sessionStorage.setItem("claquete.view",JSON.stringify({tab,week,sp,m,l,from:f}))}catch(e){}
   if(view.tab==="semanas"&&!view.m&&!view.l&&fbOpen==null&&view.scroll!==false){view.scroll=false;const c=document.querySelector(".wk.now");if(c)setTimeout(()=>c.scrollIntoView({block:"center"}),30)}
 }
 const extOf=(f,cat)=>{const m=/\.([a-z0-9]+)$/i.exec(f.name||"");if(m)return m[1].toLowerCase();const t=f.type||"";return t.includes("mp4")?"mp4":t.includes("quicktime")?"mov":t.includes("jpeg")?"jpg":t.includes("png")?"png":t.includes("webm")?"webm":cat==="narr"?"m4a":cat==="foto"?"jpg":"mp4"};
@@ -489,12 +566,33 @@ $("fileIn").addEventListener("change",e=>{
   const[sp,code]=split(pick),it=byCode(sp,code).it,files=[...e.target.files];if(!files.length)return;
   let t=(st(sp).takes[code]||0)+(pending[pick]||[]).length;
   pending[pick]=(pending[pick]||[]).concat(files.map(f=>{t++;return{file:f,name:code+(t>1?"_"+t:"")+"."+extOf(f,catOf(it))}}));
-  render();
+  fica(pick,false);const pb=document.getElementById("pend-"+pick);if(pb)setTimeout(()=>pb.scrollIntoView({block:"center",behavior:"smooth"}),60);
 });
+/* mantém a tela no mesmo lugar depois de concluir e destaca a próxima tarefa */
+const itemEl=v=>document.querySelector(`.item[data-id="${CSS.escape(v)}"]`);
+function fica(v,proxima){
+  const a=itemEl(v),top=a?a.getBoundingClientRect().top:null;
+  render();
+  const b=itemEl(v);if(!b)return;
+  if(top!=null)window.scrollTo(0,window.scrollY+b.getBoundingClientRect().top-top);
+  if(!proxima)return;
+  b.classList.add("flash");
+  const todos=[...document.querySelectorAll(".item")],i=todos.indexOf(b);
+  const nx=todos.slice(i+1).concat(todos.slice(0,i)).find(e=>!e.classList.contains("ok"));
+  if(nx){nx.classList.add("next");setTimeout(()=>nx.scrollIntoView({block:"nearest",behavior:"smooth"}),350)}
+}
+const RECENTES={};
+const PODE_SH=!!(navigator.canShare&&window.File);
+async function compartilhar(v){
+  const list=pending[v]||RECENTES[v]||[];if(!list.length)return;
+  const files=list.map(p=>new File([p.file],p.name,{type:p.file.type||""}));
+  if(!navigator.canShare||!navigator.canShare({files})){toast("Este celular não deixa compartilhar daqui. O arquivo fica em Downloads.");return}
+  try{await navigator.share({files,title:files[0].name});toast("Enviado ✨ O nome certo foi junto.")}catch(e){if(e&&e.name!=="AbortError")toast("Não deu para compartilhar agora. Tente de novo.")}
+}
 function saveItem(v){
   const[sp,code]=split(v),x=byCode(sp,code),list=pending[v]||[],S=st(sp);
   list.forEach((p,k)=>setTimeout(()=>{const u=URL.createObjectURL(p.file),a=document.createElement("a");a.href=u;a.download=p.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)},k*700));
-  S.takes[code]=(S.takes[code]||0)+list.length;S.done[code]=true;delete pending[v];save(sp);view.keep=v;render();
+  S.takes[code]=(S.takes[code]||0)+list.length;S.done[code]=true;RECENTES[v]=list;delete pending[v];save(sp);view.keep=v;fica(v,true);
   toast(mPct(sp,x.m)===100?`${sp==="banco"?"Tema":"Missão "+x.m.n} completo! ❤️ Mais um coração na barra.`:"Salvo na pasta Downloads com o nome certo ✨");
 }
 let lookTarget=null;
@@ -511,7 +609,7 @@ document.addEventListener("click",e=>{
   else if(d.g)openPicker(d.g,false);
   else if(d.s)saveItem(d.s);
   else if(d.x){delete pending[d.x];render()}
-  else if(d.t){const[sp,code]=split(d.t),x=byCode(sp,code),S=st(sp);S.done[code]=!S.done[code];save(sp);view.keep=d.t;render();if(S.done[code]&&mPct(sp,x.m)===100)toast("Completo! ❤️")}
+  else if(d.t){const[sp,code]=split(d.t),x=byCode(sp,code),S=st(sp);S.done[code]=!S.done[code];save(sp);view.keep=d.t;fica(d.t,S.done[code]);if(S.done[code]&&mPct(sp,x.m)===100)toast("Completo! ❤️")}
   else if(d.p){lookTarget=split(d.p);$("lookIn").value="";$("lookIn").click()}
   else if(d.nova){nova={tipo:"sem"};pending={};view={tab:"banco",week:view.week,add:1,from:{tab:"banco",week:view.week}};render();scrollTo(0,0)}
   else if(d.tipo){nova.t=$("novaT").value;nova.d=$("novaD").value;nova.tipo=d.tipo;render()}
@@ -527,11 +625,22 @@ document.addEventListener("click",e=>{
   else if(d.fbsave){const n=+d.fbsave,S=st("s"+n),old=S.fb||{};const nota=fbNota??old.nota;if(nota==null){toast("Escolha uma nota de 0 a 5.");return}
     S.fb={nota,frase:$("fbF").value.trim(),em:TODAY};save("s"+n);fbOpen=null;fbNota=null;render();toast("Obrigada! Nota guardada 💗")}
   else if(d.notif){pending={};view={tab:view.tab,week:view.week,notif:1,from:{tab:view.tab,week:view.week}};render();head();scrollTo(0,0)}
-  else if(d.conta)toast("Em breve: sua conta e as configurações ⚙️");
+  else if(d.conta)toast("Em breve: sua conta e as configurações ⚙️ A ajuda está no ❓");
+  else if(d.ajuda){pending={};view={tab:view.tab,week:view.week,ajuda:1,from:{tab:view.tab,week:view.week}};render();scrollTo(0,0)}
+  else if(d.q){const x=TIPS[d.q];if(x){$("sheetT").textContent=x[0];$("sheetX").innerHTML=x[1];$("sheet").classList.add("on")}}
+  else if(d.sclose)$("sheet").classList.remove("on");
+  else if(d.sh)compartilhar(d.sh);
+  else if(d.rl){pending={};view={tab:"banco",week:view.week,rl:1,from:{tab:"banco",week:view.week}};render();scrollTo(0,0)}
+  else if(d.rlsave){const nome=$("rlN").value.trim();if(!nome){toast("Escreva o nome do look.");$("rlN").focus();return}
+    const MO=(D.modelos&&D.modelos.reallife)||{tarefas:[]},base="LIVRE_rl-"+slug(nome).slice(0,24);
+    MO.tarefas.forEach(t=>{let code=base+"_"+t.slug,k=2;while(ALL.banco.some(x=>x.it.code===code)||LIVRE.some(x=>x.code===code))code=base+"-"+(k++)+"_"+t.slug;
+      LIVRE.push({code,title:nome+" · "+t.slug.replace(/-/g," "),desc:t.desc,banco:!!t.banco,block:t.block,kind:t.kind,mine:1})});
+    syncLivre();view={tab:"banco",week:view.week,sp:"banco",m:99,from:{tab:"banco",week:view.week}};render();scrollTo(0,0);toast(MO.tarefas.length+" tarefas real life criadas 👗")}
   else if(d.pr)prompter(...split(d.pr));
   else if(d.pclose)$("prompt").classList.remove("on");
   else if(d.fs){fs=Math.max(18,Math.min(56,fs+4*(+d.fs)));try{localStorage.setItem("claquete.fs",fs)}catch(e){}$("prompt").style.setProperty("--fs",fs+"px")}
 });
+$("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")$("sheet").classList.remove("on")});
 document.addEventListener("change",e=>{const b=e.target.dataset&&e.target.dataset.b;if(b){const[sp,i]=split(b);st(sp).bonus[i]=e.target.checked;save(sp)}});
 document.addEventListener("input",e=>{const p=e.target.dataset&&e.target.dataset.prize;if(p){st(p).prize=e.target.value;save(p)}});
 $("lookIn").addEventListener("change",e=>{
@@ -540,6 +649,8 @@ $("lookIn").addEventListener("change",e=>{
   img.src=u;
 });
 render();
+if(VOLTA_Y)setTimeout(()=>scrollTo(0,VOLTA_Y),40);
+let yT;addEventListener("scroll",()=>{clearTimeout(yT);yT=setTimeout(()=>{try{sessionStorage.setItem("claquete.y",String(Math.round(scrollY)))}catch(e){}},200)},{passive:true});
 if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
 }
 </script>
