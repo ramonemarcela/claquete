@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claquete · Marcela</title>
+<meta name="claude:search" content="Claquete é um app para criadoras gravarem em lote semana a semana, com modo gincana: mostra a semana atual com o tema, a estação e o tema do mês, as missões com o look e o post do dia, um banco de cenas do ano e um calendário de postagens. Cada cena abre a câmera e salva o arquivo com o nome certo, com barra de corações e percentual. Em tons de creme, caramelo e chocolate, parecido com um app de tarefas com calendário.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#3B2418">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F3ECE2,#1e130c);--card:light-dark(#fffaf3,#2c1d13);--ink:light-dark(#3B2418,#f3ece2);--soft:light-dark(#7a5a46,#cdb49e);--line:light-dark(#DCC5B0,#4a3324);--chip:light-dark(#efe1d0,#3a281b);--car:#A8683A;--gold:#C9A15A;--gold2:#E8C77E}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;color:inherit}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="locked">
+<style>
+body.locked header,body.locked main,body.locked nav{display:none}
+#lock{display:none;min-height:100vh;background:#3B2418;color:#F3ECE2;padding:56px 24px}
+body.locked #lock{display:block}
+#lock .box{max-width:380px;margin:0 auto;text-align:center}
+#lock .ico{font-size:52px}
+#lock h1{font-size:34px;margin:10px 0 6px;color:#F3ECE2}
+#lock p{color:#e8d6c3;margin:0 0 22px}
+#lock input{width:100%;font:inherit;font-size:18px;padding:14px 16px;border-radius:14px;border:2px solid #C9A15A;background:#fffaf3;color:#3B2418;text-align:center}
+#lock button{width:100%;margin-top:12px;background:#C9A15A;color:#3B2418;font-weight:700;font-size:18px;min-height:52px}
+#lock .err{color:#ffb4a8;min-height:24px;margin-top:12px;font-weight:600}
+#lock small{display:block;color:#cdb49e;margin-top:26px;line-height:1.5}
+</style>
+<div id="lock" role="dialog" aria-labelledby="lockT"><div class="box">
+<div class="ico">🎬🔒</div><h1 id="lockT">Claquete</h1>
+<p>Digite a senha para abrir as suas missões.</p>
+<form id="lockF" autocomplete="off"><input id="lockP" type="password" placeholder="Senha" aria-label="Senha" autocapitalize="none" autocorrect="off" spellcheck="false">
+<button type="submit" id="lockB">Entrar</button></form>
+<div class="err" id="lockE" role="alert"></div>
+<small>Só precisa digitar uma vez neste aparelho.<br>Não lembra a senha? Chame o Ramon. 💗</small>
+</div></div>
+<style>
+header{background:#3B2418;color:#F3ECE2;padding:18px 0 22px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.topbar .brand{margin:0}
+.tops{display:flex;gap:8px}
+.bell,.avatar{width:40px;min-height:40px;height:40px;border-radius:50%;background:#4a2f20;color:#F3ECE2;position:relative;font-size:18px;padding:0}
+.avatar{background:#DCC5B0;color:#3B2418;font-weight:700;font-family:"Playfair Display",Georgia,serif}
+.bell i{position:absolute;top:-4px;right:-4px;background:#c0392b;color:#fff;font-style:normal;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.ntf{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:8px}
+.ntf .ni{font-size:22px;line-height:1.2}.ntf b{display:block;font-size:15px}.ntf .meta{display:block}
+.ntf.nova{border-left:4px solid var(--car)}.ntf.atraso{border-color:#c0392b;border-left:4px solid #c0392b}
+.ntf[disabled]{opacity:1;cursor:default}
+
+.brand{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:15px;color:#F3ECE2;margin-bottom:10px;letter-spacing:.2px}.brand span{color:var(--gold2);font-family:Montserrat,sans-serif;font-weight:600;font-size:13px}.mode{font-size:12px;font-weight:700;color:var(--gold2);margin-top:14px}
+.season{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.season span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:#F3ECE2;color:#3B2418}.season span+span{background:#DCC5B0}
+header small{color:var(--gold2);font-weight:700;font-size:13px}
+header h1{font-size:30px;margin:4px 0 4px}
+.sub{color:#dcc5b0;font-size:14px}
+.bar{display:flex;gap:4px;flex-wrap:wrap;margin:14px 0 4px;font-size:24px}
+.pct{display:flex;align-items:center;gap:12px;margin-top:6px}
+.track{flex:1;height:12px;border-radius:9px;background:#5a3a28;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;transition:width .5s}
+.pct b{font-size:18px;color:var(--gold2)}
+.prize{margin-top:12px;display:flex;gap:8px;align-items:center;background:#F3ECE2;border-radius:14px;padding:4px 6px 4px 12px}
+.prize input{flex:1;background:transparent;border:0;color:#3B2418;font:16px Montserrat,sans-serif;min-height:40px}
+.prize input::placeholder{color:#8a6a55}
+.wknav{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
+.wknav button{background:#4a2f20;color:#F3ECE2;font-size:14px;font-weight:600;padding:0 12px}
+.wknav button[disabled]{opacity:.35}
+</style>
+<header><div class="wrap" id="head"></div></header>
+
+<style>
+main{padding-top:16px}
+h2.sec{font-size:23px;margin:22px 0 10px}
+.lhint{font-size:13px;color:var(--soft);margin:-4px 0 10px}
+.lotes{display:flex;flex-wrap:wrap;gap:8px}
+.lote{background:var(--card);border:1px solid var(--line);padding:8px 14px;font-weight:600;text-align:left;font-size:14px}
+.lote b{color:var(--car);font-size:17px;margin-right:6px}
+.lote.zero{opacity:.45}
+.lote.pick{background:var(--car);color:#fff;border-color:var(--car)}
+.fld{width:100%;font:inherit;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+textarea.fld{resize:vertical}
+
+.card{display:grid;grid-template-columns:60px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:12px;width:100%;text-align:left}
+.thumb{width:60px;height:60px;border-radius:14px;background:var(--line);display:grid;place-items:center;font-size:26px;overflow:hidden}
+.thumb img,.lookpic img{width:100%;height:100%;object-fit:cover}
+.card h3{font-size:17px}
+.meta{font-size:13px;color:var(--soft)}
+.falta{font-size:13px;margin-top:6px;font-weight:600}
+.falta span{display:inline-block;white-space:nowrap;margin-right:8px}
+.ring{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:conic-gradient(var(--car) calc(var(--p)*1%),var(--line) 0)}
+.ring span{width:36px;height:36px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+.done .ring span{background:var(--car);color:#fff}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--chip);color:var(--car);margin:4px 4px 0 0}
+.bonus label{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid var(--line)}
+.bonus input{width:24px;height:24px;accent-color:var(--car);flex:none;margin-top:2px}
+.bonus b{color:var(--car)}
+.note{font-size:12px;color:var(--soft);margin-top:20px}
+</style>
+<main class="wrap" id="main"></main>
+
+<style>
+.back{background:transparent;color:var(--car);font-weight:700;padding:0 4px}
+.look{display:grid;grid-template-columns:104px 1fr;gap:14px;background:#3B2418;color:#F3ECE2;border-radius:20px;padding:14px;margin:10px 0 12px}
+.look.solo{grid-template-columns:1fr}
+.lookpic{width:104px;height:134px;border-radius:14px;background:#5a3a28;display:grid;place-items:center;font-size:38px;overflow:hidden}
+.look small{color:var(--gold2);font-weight:700;font-size:12px}
+.look h2{font-size:24px;margin:2px 0 6px}
+.look p{margin:0 0 10px;font-size:14px;color:#e9dccd}
+.btn{background:var(--car);color:#fff;font-weight:700;padding:0 16px}
+.btn2{background:var(--chip);font-weight:600;padding:0 14px}
+.look .btn2{background:#5a3a28;color:#F3ECE2;font-size:14px}
+.grp{font-weight:700;margin:18px 0 8px;font-size:15px}
+.mtitle{font-size:13px;font-weight:700;color:var(--car);margin:16px 0 6px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
+.item.ok{background:#E9E7E4;border-color:#CFCAC4;box-shadow:inset 4px 0 0 var(--car)}
+.item.ok .code,.item.ok .desc{color:#8C8680}
+.item.ok .ihead .tick{display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0;font-size:24px}
+.conc{font-size:11px;font-weight:700;color:#5F5A55;background:#fff;border:1px solid #CFCAC4;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.ihead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.code{font-size:12px;color:var(--soft);font-weight:600;word-break:break-all}
+.desc{margin:4px 0 10px}
+mark{background:light-dark(#f6e6c4,#4a3a1c);color:inherit;padding:1px 3px;border-radius:4px;font-weight:600}
+.tick{background:transparent;font-size:26px;min-width:44px;padding:0}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.takes{font-size:13px;color:var(--car);font-weight:700;margin-top:8px}
+.pend{margin-top:10px;background:light-dark(#f8efe3,#24170f);border-radius:12px;padding:10px;font-size:14px}
+.pend ul{margin:6px 0 10px;padding-left:18px;word-break:break-all}
+.pend .pt{font-weight:700;margin-bottom:8px}
+.okbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;background:#16A34A;color:#fff;font-weight:700;font-size:18px;border-radius:16px;box-shadow:0 4px 14px rgba(22,163,74,.35)}
+.okbtn:active{transform:scale(.97);background:#15803D}
+.fname{font-size:12px;color:var(--soft);text-align:center;margin:6px 0 10px;word-break:break-all}
+.pend .acts{justify-content:center}
+.item.next{border:2px solid #16A34A;animation:pulso 1.2s ease-out 2}
+.item.next::before{content:"👉 Próxima tarefa";display:block;font-size:12px;font-weight:700;color:#16A34A;margin-bottom:6px}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(22,163,74,.5)}100%{box-shadow:0 0 0 14px rgba(22,163,74,0)}}
+.item.flash{animation:ok .6s ease-out}
+@keyframes ok{0%{background:#dcfce7}100%{background:var(--card)}}
+.q{display:inline-grid;place-items:center;width:24px;height:24px;min-height:24px;border-radius:50%;background:var(--chip);color:var(--car);font-size:13px;font-weight:700;padding:0;margin-left:6px;vertical-align:middle;position:relative}
+.q::after{content:"";position:absolute;inset:-10px}
+header .q{background:#5a3a28;color:var(--gold2)}
+.prize .q{background:#DCC5B0;color:#3B2418;margin:0}
+#sheet{position:fixed;inset:0;background:rgba(20,12,8,.55);z-index:15;display:none;align-items:flex-end}
+#sheet.on{display:flex}
+#sheet .sb{background:var(--card);color:var(--ink);width:100%;max-width:640px;margin:0 auto;border-radius:22px 22px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom))}
+#sheet h3{font-size:21px;margin-bottom:8px}
+#sheet p{margin:0 0 10px}
+#sheet .btn{width:100%;margin-top:6px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 8px;padding:0 14px}
+.faq summary{color:var(--ink);font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px;padding:12px 0}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";color:var(--car)}
+.faq details[open] summary::after{content:"−"}
+.faq ol,.faq ul{margin:0 0 12px;padding-left:22px}.faq li{margin-bottom:6px}
+.faq p{margin:0 0 12px}
+.faq h3{font-size:17px;color:var(--car);margin:18px 0 8px}
+</style>
+
+<style>
+.wk{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:8px;width:100%;text-align:left}
+.wk .n{width:44px;height:44px;border-radius:12px;background:var(--chip);display:grid;place-items:center;font-weight:700;color:var(--car);flex:none}
+.wk.now{border:2px solid var(--car)}
+.wk{flex-wrap:wrap;padding:0;overflow:hidden}
+.wkmain{display:flex;gap:12px;align-items:center;background:transparent;flex:1;text-align:left;padding:12px;border-radius:0}
+.wk.past{background:light-dark(#ebe6e1,#241a14);border-color:light-dark(#d6cec6,#3a2e26)}
+.wk.past h3,.wk.past .n{color:var(--soft)}
+.wk.past .n{background:light-dark(#ddd5cd,#33271f)}
+.mini{height:6px;border-radius:6px;background:var(--line);margin-top:6px;overflow:hidden}.mini i{display:block;height:100%;background:var(--car)}
+.wk.past .mini i{background:#8f8279}
+.fbshow{font-size:13px;margin-top:4px}.fbshow span{font-weight:700;color:var(--car)}
+.fbbtn{background:transparent;color:var(--car);font-weight:700;font-size:13px;padding:0 12px;align-self:center}
+.fb{background:var(--card);border:2px solid var(--gold);border-radius:16px;padding:14px;margin:-2px 0 10px}
+.notas{display:flex;gap:6px;margin:10px 0 4px}.nota{flex:1;background:var(--chip);font-weight:700;font-size:17px}.nota.pick{background:var(--car);color:#fff}
+
+.wk.wait{opacity:.6;border-style:dashed}
+.wk h3{font-size:16px}
+.mon{font-weight:700;color:var(--car);font-size:13px;margin:16px 0 6px}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--soft);padding:10px 0;min-height:44px}
+.calhead{display:flex;justify-content:space-between;align-items:center;margin:4px 0 10px}
+.calhead button{background:var(--chip);width:44px;font-size:18px}
+.calhead h2{font-size:23px;text-transform:capitalize}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dow{font-size:11px;font-weight:700;color:var(--soft);text-align:center}
+.day{aspect-ratio:1/1.15;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;font-size:13px;font-weight:600;min-height:0}
+.day i{font-style:normal;font-size:16px;line-height:1.2}
+.day.wait{opacity:.5}
+.day.today{border:2px solid var(--car)}
+.day.sel{background:var(--car);color:#fff}
+.day.empty{visibility:hidden}
+.daybox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:14px}
+.daybox h3{font-size:19px;margin-bottom:4px}
+.legend{font-size:12px;color:var(--soft);margin-top:10px}
+</style>
+
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;background:#3B2418;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:transparent;color:#cdb49e;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;border-radius:12px}
+nav button b{font-size:20px;font-weight:400}
+nav button.on{color:var(--gold2);background:#4a2f20}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:#3B2418;color:#F3ECE2;padding:12px 18px;border-radius:14px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center;z-index:6}
+.toast.on{opacity:1}
+</style>
+<nav aria-label="Seções">
+  <button data-tab="agora"><b>🏠</b>Início</button>
+  <button data-tab="banco"><b>🗂</b>Repositório</button>
+  <button data-tab="cal"><b>📅</b>Calendário</button>
+  <button data-tab="semanas"><b>🗓</b>Semanas</button>
+</nav>
+<style>
+details.rot{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:12px 0 0;padding:0 14px}
+details.rot>summary{font-weight:700;color:var(--car);padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.rot>summary::-webkit-details-marker{display:none}
+details.rot>summary::after{content:"Abrir ▾";font-size:12px;color:var(--soft);white-space:nowrap}
+details.rot[open]>summary::after{content:"Fechar ▴"}
+.mdbox{padding:0 0 14px;font-size:15px}
+.mdbox h3,.mdbox h4{font-size:17px;margin:14px 0 6px}
+.mdbox p{margin:0 0 10px}
+.mdbox blockquote{margin:0 0 10px;padding:8px 12px;border-left:3px solid var(--gold);background:light-dark(#f8efe3,#24170f);border-radius:0 10px 10px 0}
+.mdbox blockquote p{margin:0 0 6px}
+.mdbox ul{margin:0 0 10px;padding-left:20px}
+.tbl{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;font-size:13px;min-width:560px}
+.tbl th,.tbl td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{background:var(--chip);font-weight:700}
+@media (max-width:620px){.tbl{border:0;overflow:visible}.tbl table{min-width:0;width:100%}.tbl thead{display:none}
+.tbl tr{display:block;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:8px 10px;background:light-dark(#fffdf9,#2a1c12)}
+.tbl td{display:block;border:0;padding:3px 0}.tbl td::before{content:attr(data-l);display:block;font-size:11px;font-weight:700;color:var(--car);text-transform:uppercase;letter-spacing:.3px}
+.tbl td:first-child{font-weight:700}}
+
+.btn3{background:transparent;border:1px solid var(--line);font-weight:600;padding:0 12px;font-size:14px}
+#prompt{position:fixed;inset:0;background:#1e130c;color:#F3ECE2;z-index:20;display:none;flex-direction:column}
+#prompt.on{display:flex}
+#prompt .pbar{display:flex;gap:8px;align-items:center;padding:12px 14px;border-bottom:1px solid #4a3324}
+#prompt .pbar b{flex:1;font-size:13px;color:var(--gold2);word-break:break-all}
+#prompt .pbar button{background:#3a281b;color:#F3ECE2;min-width:48px;font-weight:700}
+#prompt .ptxt{flex:1;overflow-y:auto;padding:24px 22px 80px;font-size:var(--fs,30px);line-height:1.45;font-weight:500}
+#prompt .ptxt mark{background:transparent;color:#E8C77E;font-weight:600;padding:0}
+#prompt .phint{font-size:13px;color:#cdb49e;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #4a3324}
+</style>
+<div id="prompt" role="dialog" aria-label="Texto em tela cheia"><div class="pbar"><b id="promptT"></b><button data-fs="-1" aria-label="Letra menor">A−</button><button data-fs="1" aria-label="Letra maior">A+</button><button data-pclose="1" aria-label="Fechar">✕</button></div><div class="ptxt" id="promptX"></div><div class="phint">Leia daqui enquanto grava. Para gravar a voz no computador, abra a Claquete no PC e use esta tela.</div></div>
+<div class="toast" id="toast" role="status"></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT"><div class="sb"><h3 id="sheetT"></h3><div id="sheetX"></div><button class="btn" data-sclose="1">Entendi</button></div></div>
+<input type="file" id="fileIn" hidden>
+<input type="file" id="lookIn" accept="image/*" capture="environment" hidden>
+
+<script>
+function startApp(D){
+
+const LOOKS={A:{name:"Look A",tip:"A roupa que mais tem a sua cara hoje.",ico:"👗",photo:1},B:{name:"Look B",tip:"O básico de Natal.",ico:"🎄",photo:1},
+ lisa:{name:"Camiseta lisa",tip:"A base da bossa: creme, areia ou caramelo, sem acessório.",ico:"👕",photo:1},lisas:{name:"Camisetas lisas",tip:"Creme, areia e caramelo, para as entradas.",ico:"👕",photo:1},
+ maos:{name:"Só as mãos",tip:"Não precisa de look: aparecem só as suas mãos.",ico:"🤲"},voz:{name:"Qualquer roupa",tip:"Aqui só vale a voz, num canto quieto.",ico:"🎙️"},
+ dia:{name:"Roupa do dia",tip:"Uma roupa lisa do dia a dia, sem estampa grande.",ico:"☕",photo:1},
+ camisa:{name:"Look Testemunha #1",tip:"A camisa branca aberta sobre a base, com o colar dourado.",ico:"🤍",photo:1},reveillon:{name:"Look de Réveillon",tip:"O look que saiu do fundo do armário.",ico:"✨",photo:1},
+ lcb2:{name:"Básico do Look com Bossa #2",tip:"Sugestão: jeans + camiseta branca, e a bossa.",ico:"👖",photo:1},fresco:{name:"Look fresquinho",tip:"Linho, viscose ou algodão.",ico:"🌿",photo:1},livre:{name:"Do seu jeito",tip:"Tarefas que você mesma criou.",ico:"✍️"}};
+const CAT={sem:{i:"🔇",one:"cena sem fala",many:"cenas sem fala",title:"Cenas sem fala que faltam",hint:"Só imagem: dá para gravar com barulho em casa."},
+ fala:{i:"🗣️",one:"cena com fala",many:"cenas com fala",title:"Cenas com fala que faltam",hint:"Precisa de silêncio e do look certo de cada uma."},
+ narr:{i:"🎙️",one:"narração",many:"narrações",title:"Narrações que faltam",hint:"Só a voz: grave todas de uma vez, num canto quieto, com qualquer roupa."},
+ foto:{i:"📷",one:"foto",many:"fotos",title:"Fotos que faltam",hint:"Luz da janela, celular em pé."},
+ check:{i:"✅",one:"tarefa simples",many:"tarefas simples",title:"Tarefas simples que faltam",hint:"Sem câmera: é só fazer e ticar."}};
+const ORDER=["sem","fala","narr","foto","check"];
+const SEASON={"Verão":"☀️","Outono":"🍂","Inverno":"❄️","Primavera":"🌸","Preparação":"✨"};
+const TYPEI={"Reel":"🎬","Carrossel":"🖼","Quinta da Bossa":"💍","Look com Bossa":"👗","Conexão":"💬","Peça Testemunha":"🤍","Reel não falado":"🎞","Edição":"✂️","Aprovar":"✔️","Réveillon":"✨","Agenda":"🗓","Dia Grande 2":"🎥","No ar":"📣"};
+const MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const DOW=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const TODAY=iso(new Date());
+const br=s=>{const d=parse(s);return d.getDate()+"/"+(d.getMonth()+1)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hl=s=>esc(s).replace(/&quot;(.+?)&quot;/g,"<mark>“$1”</mark>");
+const $=id=>document.getElementById(id);
+let tt;function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2600)}
+
+/* armazenamento: um bloco por semana e um do banco */
+const ST={};
+function st(sp){if(!ST[sp]){let s={takes:{},done:{},bonus:{},looks:{},prize:""};try{const r=localStorage.getItem("gincana."+sp);if(r)s=Object.assign(s,JSON.parse(r))}catch(e){}ST[sp]=s}return ST[sp]}
+function save(sp){try{localStorage.setItem("gincana."+sp,JSON.stringify(st(sp)))}catch(e){toast("Não consegui guardar o progresso neste aparelho.")}}
+const SPACES={};
+Object.keys(D.gincanas).forEach(k=>SPACES["s"+k]=D.gincanas[k]);SPACES.banco=D.banco;
+const TIPOS={sem:{block:"sem",kind:"video"},fala:{block:"fala",kind:"video"},narr:{block:"narr",kind:"audio"},foto:{block:"sem",kind:"image"},check:{block:"check",kind:"check"}};
+let LIVRE=[];try{LIVRE=JSON.parse(localStorage.getItem("claquete.livre")||"[]")}catch(e){}
+const MINHAS={n:99,title:"✍️ Minhas tarefas",dur:"no seu tempo",look:"Tarefas que você mesma criou. Ficam guardadas neste celular.",lookKey:"livre",items:LIVRE,mine:1};
+function syncLivre(){try{localStorage.setItem("claquete.livre",JSON.stringify(LIVRE))}catch(e){toast("Não consegui guardar neste aparelho.")}
+  D.banco.missions=D.banco.missions.filter(m=>!m.mine);if(LIVRE.length)D.banco.missions.push(MINHAS);MINHAS.items=LIVRE;ALL.banco=D.banco.missions.flatMap(m=>m.items.map(it=>({sp:"banco",m,it})))}
+const ALL={};for(const sp in SPACES)ALL[sp]=SPACES[sp].missions.flatMap(m=>m.items.map(it=>({sp,m,it})));
+syncLivre();
+const byCode=(sp,c)=>ALL[sp].find(x=>x.it.code===c);
+const catOf=it=>it.kind==="check"?"check":it.block==="narr"?"narr":it.kind==="image"?"foto":it.block==="fala"?"fala":"sem";
+const isDone=(sp,c)=>!!st(sp).done[c];
+const mPct=(sp,m)=>Math.round(100*m.items.filter(i=>isDone(sp,i.code)).length/m.items.length);
+const spPct=sp=>{const a=ALL[sp];return a.length?Math.round(100*a.filter(x=>isDone(sp,x.it.code)).length/a.length):0};
+const falta=(sp,items)=>{const c={};items.filter(i=>!isDone(sp,i.code)).forEach(i=>{const k=catOf(i);c[k]=(c[k]||0)+1});return c};
+const faltaTxt=c=>ORDER.filter(k=>c[k]).map(k=>`<span>${CAT[k].i} ${c[k]} ${c[k]>1?CAT[k].many:CAT[k].one}</span>`).join("");
+const weekOf=n=>D.weeks.find(w=>w.n===n);
+const weekByDate=s=>D.weeks.find(w=>s>=w.start&&s<=w.end);
+const avail=n=>D.available.includes(n);
+const dayOfCode=c=>{const p=c.split("_")[0];if(!/^\d{4}$/.test(p))return null;const mm=+p.slice(0,2),dd=+p.slice(2);const y=mm===12?2026:2027;const s=y+"-"+pad(mm)+"-"+pad(dd);return D.days.find(d=>d.date===s)||{date:s,type:"",title:""}};
+const postLabel=c=>{if(c.startsWith("BANCO")||c.startsWith("LIVRE"))return"Repositório livre";const d=dayOfCode(c);if(!d)return"";const dt=parse(d.date);return DOW[dt.getDay()]+" "+br(d.date)+(d.type?" · "+d.type:"")};
+function currentWeek(){const done=D.available.filter(n=>spPct("s"+n)<100);return done.length?done[0]:D.available[D.available.length-1]}
+
+/* notificações: atrasos, prazos chegando, posts perto, notas da semana, oportunidades e dica do dia */
+const addD=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+const diffD=(a,b)=>Math.round((parse(a)-parse(b))/864e5);
+const DICAS=["Ligue o timer: 20 minutos e pare quando tocar. Feito vale mais que perfeito.","Já que vai vestir um look, grave tudo dele de uma vez: use as Tarefas por tipo.","Grave cada cena 2 vezes e siga em frente. A segunda quase sempre fica melhor.","Luz da janela de frente ou de lado. Celular em pé, lente limpa.","Sem silêncio em casa? Faça as tarefas sem fala: ninguém ouve o som.","Narração rende mais de uma vez só: todas juntas, num canto quieto.","Uma missão por vez. Terminou? Comemore o coração antes da próxima.","Cansada? Escolha a tarefa mais curta da lista. Começar é o que importa.","Ficou em dúvida em alguma tela? Toque no ❓ lá em cima ou no ? ao lado de cada parte.","Quer o vídeo direto no Drive? Depois de gravar, toque em 📤 Compartilhar e escolha a pasta."];
+function notifs(){
+  const L=[],doy=Math.floor((parse(TODAY)-new Date(parse(TODAY).getFullYear(),0,0))/864e5);
+  D.available.forEach(n=>{const G=D.gincanas[n],sp="s"+n;if(!G)return;
+    G.missions.forEach(m=>{const p=mPct(sp,m);if(p===100||!m.prazoData)return;const dd=diffD(m.prazoData,TODAY),f=m.items.filter(i=>!isDone(sp,i.code)).length;
+      const base={go:`${sp}|${m.n}`,sub:`Semana ${n} · faltam ${f} ${f>1?"tarefas":"tarefa"}`};
+      if(dd<0)L.push(Object.assign({id:`late-${sp}-${m.n}`,ico:"⏰",tipo:"atraso",t:`A Missão ${m.n} · ${m.title} passou do prazo (${br(m.prazoData)})`},base));
+      else if(dd===0)L.push(Object.assign({id:`hoje-${sp}-${m.n}-${TODAY}`,ico:"🔔",tipo:"prazo",t:`Hoje é o prazo da Missão ${m.n} · ${m.title}`},base));
+      else if(dd<=2)L.push(Object.assign({id:`perto-${sp}-${m.n}-${TODAY}`,ico:"🗓",tipo:"prazo",t:`${dd===1?"Amanhã":"Em 2 dias"} é o prazo da Missão ${m.n} · ${m.title}`},base));
+    });
+    const w=weekOf(n);if(w.end<TODAY&&!st(sp).fb)L.push({id:`fb-${n}`,ico:"📝",tipo:"semana",t:`Conte como foi a Semana ${n}`,sub:"Uma nota de 0 a 5 e uma palavra",goTab:"semanas"});
+  });
+  const G2={};L.filter(x=>x.tipo==="atraso"||x.tipo==="prazo").forEach(x=>{const k=x.tipo+"|"+x.t.split(" da Missão")[0].split(" · ")[0];(G2[k]=G2[k]||[]).push(x)});
+  for(const k in G2){const g=G2[k];if(g.length<2)continue;const x0=g[0],quando=x0.tipo==="atraso"?"passaram do prazo":x0.t.split(" é o prazo")[0].replace("Hoje","hoje");
+    const idx=L.indexOf(x0);g.forEach(x=>L.splice(L.indexOf(x),1));
+    L.splice(idx,0,{id:x0.tipo+"-grupo-"+g.map(x=>x.id).join("."),ico:x0.ico,tipo:x0.tipo,t:x0.tipo==="atraso"?`${g.length} missões passaram do prazo`:`${quando[0].toUpperCase()+quando.slice(1)} é o prazo de ${g.length} missões`,sub:g.map(x=>x.t.replace(/.*Missão /,"Missão ").replace(/ passou do prazo.*/,"")).join(" · "),goTab:"agora"})}
+  D.days.filter(d=>d.date>=TODAY&&d.date<=addD(TODAY,3)).forEach(d=>{const w=weekByDate(d.date);if(!w||!D.gincanas[w.n])return;const sp="s"+w.n;
+    const rel=ALL[sp].filter(x=>{const dd=dayOfCode(x.it.code);return dd&&dd.date===d.date&&!isDone(sp,x.it.code)});
+    if(rel.length)L.push({id:`post-${d.date}-${TODAY}`,ico:TYPEI[d.type]||"📅",tipo:"post",t:`O post de ${DOW[parse(d.date).getDay()]} ${br(d.date)} ainda tem ${rel.length} ${rel.length>1?"tarefas":"tarefa"} para gravar`,sub:d.title,go:`${sp}|${rel[0].m.n}`})});
+  const quase=D.banco.missions.find(m=>{const f=m.items.filter(i=>!isDone("banco",i.code)).length;return f&&f<=2&&f<m.items.length});
+  if(quase){const f=quase.items.filter(i=>!isDone("banco",i.code)).length;L.push({id:`op-${quase.n}-${f}`,ico:"✨",tipo:"oportunidade",t:`Falta${f>1?"m":""} só ${f} para completar o tema ${quase.title}`,sub:"Repositório livre · mais um coração",go:`banco|${quase.n}`})}
+  else if(spPct("banco")===0)L.push({id:`op-banco-${TODAY}`,ico:"🗂",tipo:"oportunidade",t:"Que tal um tema do repositório hoje?",sub:"20 minutos, junto com algo que você já vai gravar",goTab:"banco"});
+  L.push({id:`dica-${TODAY}`,ico:"💡",tipo:"dica",t:"Dica do dia",sub:DICAS[doy%DICAS.length]});
+  return L}
+let vistas=[];try{vistas=JSON.parse(localStorage.getItem("claquete.vistas")||"[]")}catch(e){}
+const naoVistas=()=>notifs().filter(x=>!vistas.includes(x.id)).length;
+function notifPage(){const L=notifs(),h=L.map(x=>`<button class="ntf ${x.tipo} ${vistas.includes(x.id)?"":"nova"}" ${x.go?`data-m="${x.go}"`:x.goTab?`data-tab="${x.goTab}"`:"disabled"}><span class="ni">${x.ico}</span><span><b>${esc(x.t)}</b>${x.sub?`<span class="meta">${esc(x.sub)}</span>`:""}</span></button>`).join("");
+  vistas=[...new Set(vistas.concat(L.map(x=>x.id)))].slice(-300);try{localStorage.setItem("claquete.vistas",JSON.stringify(vistas))}catch(e){}
+  return `<button class="back" data-back="1">← Voltar</button><h2 class="sec">🔔 Notificações</h2><p class="lhint">Atrasos, prazos chegando, posts perto e uma dica por dia. Toque para ir direto.</p>${h}`}
+const BRAND_=()=>{const n=naoVistas();return `<div class="topbar"><div class="brand">🎬 Claquete <span>· Marcela</span></div><div class="tops"><button class="bell" data-ajuda="1" aria-label="Ajuda">❓</button><button class="bell" data-notif="1" aria-label="Notificações${n?": "+n+" novas":""}">🔔${n?`<i>${n}</i>`:""}</button><button class="avatar" data-conta="1" aria-label="Sua conta">M</button></div></div>`};
+let view={tab:"agora",week:currentWeek()},pending={};
+try{const v=JSON.parse(sessionStorage.getItem("claquete.view")||"null");if(v&&v.tab){if(v.sp&&!SPACES[v.sp])throw 0;if(v.m&&!(SPACES[v.sp]&&SPACES[v.sp].missions.some(x=>x.n===v.m)))throw 0;view=v}}catch(e){}
+const VOLTA_Y=+(sessionStorage.getItem("claquete.y")||0);
+
+function head(){
+  let w,space,html;
+  if(view.tab==="banco"||view.sp==="banco"){
+    const p=spPct("banco"),full=D.banco.missions.filter(m=>mPct("banco",m)===100).length,S=st("banco");
+    html=BRAND_()+`<div class="season"><span>🗂 Serve o ano inteiro</span></div><small>REPOSITÓRIO LIVRE</small><h1>Repositório livre</h1>
+    <div class="sub">Tarefas que servem o ano inteiro, e as que você mesma criar. Cada tema é uma missão de 20 minutos, sem pressa.</div>
+    <div class="mode">🎮 GINCANA DO REPOSITÓRIO${Q("coracoes")}</div><div class="bar">${D.banco.missions.map((m,i)=>i<full?"❤️":"🤍").join("")}</div>
+    <div class="pct"><div class="track"><div class="fill" style="width:${p}%"></div></div><b>${p===100?"100% · Repositório com bossa! ✨":p+"%"}</b></div>
+    <div class="prize">🎁<input data-prize="banco" value="${esc(S.prize||"")}" placeholder="Prêmio do mês (vocês escolhem)" aria-label="Prêmio do mês">${Q("premio")}</div>`;
+  }else{
+    const n=view.week;w=weekOf(n);const sp="s"+n,G=D.gincanas[n];
+    const season=BRAND_()+`<div class="season"><span>${SEASON[w.season]||"☀️"} ${esc(w.fase)}</span><span>🗓 ${esc(w.month)}</span></div>`;
+    const prev=D.available.filter(x=>x<n).pop(),next=D.available.find(x=>x>n);
+    if(G){const S=st(sp),p=spPct(sp),full=G.missions.filter(m=>mPct(sp,m)===100).length;
+      html=season+`<small>SEMANA ${n} · POSTS DE ${br(w.start)} A ${br(w.end)}${n===currentWeek()?" · ESTA SEMANA":""}</small><h1>${esc(w.mote)}</h1>
+      <div class="sub">${esc(G.gravar)}</div>
+      <div class="mode">🎮 GINCANA DA SEMANA${Q("coracoes")}</div><div class="bar">${G.missions.map((m,i)=>i<full?"❤️":"🤍").join("")}</div>
+      <div class="pct"><div class="track"><div class="fill" style="width:${p}%"></div></div><b>${p===100?"100% · Semana com bossa! ✨":p+"%"}</b></div>
+      <div class="prize">🎁<input data-prize="${sp}" value="${esc(S.prize||"")}" placeholder="Prêmio da semana (vocês escolhem)" aria-label="Prêmio da semana">${Q("premio")}</div>`;
+    }else html=season+`<small>SEMANA ${n} · ${br(w.start)} A ${br(w.end)}</small><h1>${esc(w.mote)}</h1><div class="sub">⏳ Aguardando: a gincana desta semana ainda vai chegar.</div>`;
+    html+=`<div class="wknav"><button data-w="${prev??""}" ${prev==null?"disabled":""}>← ${prev!=null?"Semana "+prev:"Antes"}</button><button data-w="${next??""}" ${next==null?"disabled":""}>${next!=null?"Semana "+next:"Em breve"} →</button></div>`;
+  }
+  $("head").innerHTML=html;
+}
+const lookThumb=(sp,k)=>st(sp).looks[k]?`<img src="${st(sp).looks[k]}" alt="">`:(LOOKS[k]||LOOKS.dia).ico;
+function missionCards(sp,list){return list.map(m=>{const p=mPct(sp,m),L=LOOKS[m.lookKey]||LOOKS.dia,f=faltaTxt(falta(sp,m.items));return `
+  <button class="card ${p===100?"done":""}" data-m="${sp}|${m.n}">
+    <div class="thumb">${lookThumb(sp,m.lookKey)}</div>
+    <div><h3>${sp==="banco"?"":m.n+". "}${esc(m.title)}</h3>
+      <div class="meta">⏱ ${esc(m.dur)} · ${m.items.length} ${m.items.length>1?"tarefas":"tarefa"}${m.prazo?" · prazo: "+esc(m.prazo):""} · ${L.ico} ${esc(L.name)}</div>
+      <div class="falta">${p===100?"Tudo feito ❤️":(p?"Falta: ":"")+f}</div>${m.estacao&&m.estacao===ESTACAO?`<span class="chip">🌟 É a estação de agora</span>`:""}</div>
+    <div class="ring" style="--p:${p}"><span>${p===100?"❤️":p+"%"}</span></div></button>`}).join("")}
+function lotes(sp){
+  const tot=falta(sp,ALL[sp].map(x=>x.it));const keys=[...new Set(SPACES[sp].missions.map(m=>m.lookKey))];
+  return `<h2 class="sec">Tarefas por tipo${Q("tipos")}</h2><p class="lhint">Cada missão é feita de tarefas. Escolha um tipo ou um look e veja todas as tarefas que faltam dele, de todas as missões juntas.</p>
+  <div class="lotes">${ORDER.filter(k=>ALL[sp].some(x=>catOf(x.it)===k)).map(k=>`<button class="lote ${tot[k]?"":"zero"}" data-l="${sp}|c:${k}"><b>${tot[k]||0}</b>${CAT[k].i} ${tot[k]===1?CAT[k].one:CAT[k].many}</button>`).join("")}</div>
+  <div class="lotes" style="margin-top:8px">${keys.filter(k=>k!=="voz").map(k=>{const n=ALL[sp].filter(x=>x.m.lookKey===k&&!isDone(sp,x.it.code)).length,L=LOOKS[k]||LOOKS.dia;return `<button class="lote ${n?"":"zero"}" data-l="${sp}|l:${k}"><b>${n}</b>${L.ico} ${esc(L.name)}</button>`}).join("")}</div>`;
+}
+function agora(){
+  const n=view.week,G=D.gincanas[n],sp="s"+n;
+  if(!G){const w=weekOf(n);return `<h2 class="sec">⏳ Aguardando</h2><p>A gincana da Semana ${n} ainda não foi liberada. O tema vai ser <b>${esc(w.mote)}</b> (${esc(w.month)}).</p>${w.marcos?`<p class="meta">Marcos da semana: ${esc(w.marcos)}</p>`:""}<button class="btn" data-w="${currentWeek()}">Voltar para a semana atual</button>`}
+  const S=st(sp);
+  const RS=R.semanas[n]||{};
+  return (RS.intro?rotBox("📖 "+esc(RS.intro.title),RS.intro.md):"")+(RS.stories?rotBox("📱 "+esc(RS.stories.title),RS.stories.md):"")+lotes(sp)+`<h2 class="sec">Missões${Q("prazos")}</h2>`+missionCards(sp,G.missions)+
+  `<h2 class="sec">🎁 Bônus da semana</h2><div class="bonus">`+G.bonus.map((b,i)=>`<label><input type="checkbox" data-b="${sp}|${i}" ${S.bonus[i]?"checked":""}><span><b>${esc(b.when)}</b> · ${esc(b.text)}</span></label>`).join("")+`</div>
+  <p class="note">Tudo fica guardado só neste celular. Os arquivos salvos vão para a pasta Downloads, já com o nome certo.</p>`;
+}
+let nova={tipo:"sem"},apagar=null;
+function addForm(){
+  return `<button class="back" data-back="1">← Voltar</button><div class="look solo"><div><small>REPOSITÓRIO LIVRE</small><h2>＋ Nova tarefa</h2><p>Primeiro o tipo, depois um título curto e, se quiser, os detalhes: o roteiro, o texto da narração ou o que precisar lembrar.</p></div></div>
+  <div class="grp">1. Que tipo de tarefa?</div><div class="lotes">${ORDER.map(k=>`<button class="lote ${nova.tipo===k?"pick":""}" data-tipo="${k}" aria-pressed="${nova.tipo===k}">${CAT[k].i} ${CAT[k].one[0].toUpperCase()+CAT[k].one.slice(1)}</button>`).join("")}</div>
+  <div class="grp">2. Título</div><input class="fld" id="novaT" maxlength="60" placeholder="Ex.: Mãos abrindo a caixa de bijus" value="${esc(nova.t||"")}">
+  <div class="grp">3. Detalhes <span class="meta">(opcional)</span></div><textarea class="fld" id="novaD" rows="5" placeholder="O roteiro, o texto da narração entre aspas, o look, o lugar…">${esc(nova.d||"")}</textarea>
+  <div class="acts" style="margin-top:14px"><button class="btn" data-salvanova="1">💾 Salvar tarefa</button><button class="btn2" data-back="1">Cancelar</button></div>`}
+function banco(){return `<button class="btn" style="width:100%;margin-top:4px" data-nova="1">＋ Adicionar tarefa</button><button class="btn2" style="width:100%;margin-top:8px" data-rl="1">👗 Tarefas real life de um look</button>`+lotes("banco")+`<h2 class="sec">Temas</h2>`+missionCards("banco",D.banco.missions)+`<p class="note">As tarefas do repositório servem o ano inteiro: o Claude usa estas antes de pedir cena nova numa semana. As tarefas que você criar ficam guardadas neste celular.</p>`}
+const slug=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,32)||"tarefa";
+const ESTACAO=(()=>{const md=TODAY.slice(5);return md>="12-21"||md<"03-21"?"verao":md<"06-21"?"outono":md<"09-23"?"inverno":"primavera"})();
+function rlForm(){const MO=(D.modelos&&D.modelos.reallife)||{tarefas:[],sobre:""};
+  return `<button class="back" data-back="1">← Voltar</button><div class="look solo"><div><small>REPOSITÓRIO LIVRE</small><h2>👗 Real life de um look</h2><p>${esc(MO.sobre)} Escreva o nome do look e a Claquete cria ${MO.tarefas.length} tarefas para você gravar quando estiver usando.</p></div></div>
+  <div class="grp">Nome do look</div><input class="fld" id="rlN" maxlength="40" placeholder="Ex.: Vida 1 · Camisa no café">
+  <div class="grp">Vai criar:</div><ul>${MO.tarefas.map(t=>`<li>🔇 ${esc(t.desc)}${t.banco?" · ♻️":""}</li>`).join("")}</ul>
+  <div class="acts" style="margin-top:14px"><button class="btn" data-rlsave="1">✨ Criar as tarefas</button><button class="btn2" data-back="1">Cancelar</button></div>`}
+let fbOpen=null,fbNota=null;
+function fbForm(n){const f=st("s"+n).fb||{};const nota=fbNota??f.nota;
+  return `<div class="fb"><b>Como foi a Semana ${n}?</b><div class="notas">${[0,1,2,3,4,5].map(v=>`<button class="nota ${nota===v?"pick":""}" data-nota="${v}" aria-pressed="${nota===v}">${v}</button>`).join("")}</div>
+  <div class="meta">0 = muito difícil · 5 = maravilhosa</div>
+  <input class="fld" id="fbF" maxlength="60" placeholder="Uma palavra ou frase sobre a semana" value="${esc(f.frase||"")}">
+  <div class="acts" style="margin-top:10px"><button class="btn" data-fbsave="${n}">💾 Guardar</button><button class="btn2" data-fbx="1">Cancelar</button></div></div>`}
+function semanas(){
+  const cur=currentWeek();let h="",lastMon="";
+  D.weeks.forEach(w=>{
+    if(w.month!==lastMon){h+=`<div class="mon">${SEASON[w.season]||""} ${esc(w.month)}</div>`;lastMon=w.month}
+    const G=D.gincanas[w.n],a=avail(w.n),p=G?spPct("s"+w.n):0,past=w.end<TODAY&&w.n!==cur,f=st("s"+w.n).fb;
+    const status=a?(p===100?"❤️ completa":p+"% feito"):w.n===0?"✨ reta final antes da estreia":past?"":"⏳ aguardando";
+    const pode=(a||w.n===0)&&(past||w.n===cur||w.start<=TODAY);
+    h+=`<div class="wk ${w.n===cur?"now":""} ${past?"past":""} ${a||w.n===0||past?"":"wait"}">
+      <button class="wkmain" data-w="${w.n}"><div class="n">${w.n}</div><div><h3>${esc(w.mote)}</h3><div class="meta">${br(w.start)} a ${br(w.end)}${status?" · "+status:""}${w.n===cur?" · <b>esta semana</b>":""}</div>
+      ${G&&(past||p)?`<div class="mini"><i style="width:${p}%"></i></div>`:""}
+      ${f?`<div class="fbshow">${"❤️".repeat(f.nota)}${"🤍".repeat(5-f.nota)} <span>${f.nota}/5</span>${f.frase?` · “${esc(f.frase)}”`:""}</div>`:""}</div></button>
+      ${pode?`<button class="fbbtn" data-fb="${w.n}">${f?"✏️ Editar":"📝 Como foi?"}</button>`:""}</div>${fbOpen===w.n?fbForm(w.n):""}`;
+  });
+  return `<h2 class="sec">Semanas do Ano 1</h2><p class="lhint">A semana atual tem a borda marcada. As que passaram ficam em cinza, com o quanto foi feito e a sua nota. Role para cima para ver as que passaram e para baixo para as que vêm.</p>`+h;
+}
+let calM=null,calSel=null;
+function cal(){
+  if(!calM){const t=parse(TODAY<D.weeks[1].start?D.weeks[1].start:TODAY);calM=[t.getFullYear(),t.getMonth()]}
+  const [y,mo]=calM,first=new Date(y,mo,1),dim=new Date(y,mo+1,0).getDate();
+  let g=DOW.map(d=>`<div class="dow">${d[0]}</div>`).join("");
+  for(let i=0;i<first.getDay();i++)g+=`<div class="day empty"></div>`;
+  for(let d=1;d<=dim;d++){const s=y+"-"+pad(mo+1)+"-"+pad(d),w=weekByDate(s),day=D.days.find(x=>x.date===s);
+    const ico=day?(TYPEI[day.type]||"•"):(w&&avail(w.n)?"•":"");
+    g+=`<button class="day ${w&&!avail(w.n)&&w.n!==0?"wait":""} ${s===TODAY?"today":""} ${s===calSel?"sel":""}" data-d="${s}" ${w?"":"disabled"}>${d}<i>${ico}</i></button>`}
+  let box="";
+  if(calSel){const w=weekByDate(calSel),day=D.days.find(x=>x.date===calSel),dt=parse(calSel);
+    const sp=w?"s"+w.n:null,G=w&&D.gincanas[w.n];
+    const rel=G?ALL[sp].filter(x=>{const dd=dayOfCode(x.it.code);return dd&&dd.date===calSel}):[];
+    const ms=[...new Set(rel.map(x=>x.m.n))];
+    box=`<div class="daybox"><div class="meta">${DOW[dt.getDay()]}, ${dt.getDate()} de ${MES[dt.getMonth()]} · ${w?`Semana ${w.n} · ${SEASON[w.season]||""} ${esc(w.season)}`:""}</div>
+    <h3>${day?`${TYPEI[day.type]||""} ${esc(day.type)}`:(w&&!avail(w.n)&&w.n!==0?"⏳ Aguardando":"Sem post planejado")}</h3>
+    ${day?`<p>${esc(day.title)}</p>`:""}${w?`<p class="meta">Tema da semana: <b>${esc(w.mote)}</b> · ${esc(w.month)}</p>`:""}${R.posts[calSel]?rotBox("📖 Ver o roteiro completo",R.posts[calSel].md):""}
+    ${rel.length?`<p class="falta">Tarefas deste post: ${rel.filter(x=>isDone(sp,x.it.code)).length} de ${rel.length} feitas</p>`+ms.map(n=>{const m=G.missions.find(x=>x.n===n);return `<button class="btn" style="margin:6px 6px 0 0" data-m="${sp}|${n}">Ir para a Missão ${n}: ${esc(m.title)}</button>`}).join(""):""}</div>`}
+  return `<div class="calhead"><button data-cal="-1" aria-label="Mês anterior">‹</button><h2>${MES[mo]} ${y}</h2><button data-cal="1" aria-label="Próximo mês">›</button></div>
+  <div class="grid">${g}</div>${box||`<p class="legend">Toque num dia para ver o post e ir direto para a missão dele.</p>`}
+  <p class="legend">🎬 Reel · 🖼 Carrossel · 💍 Quinta da Bossa · 👗 Look com Bossa · 💬 Conexão · 🤍 Camisa · 🎞 Reel não falado · esmaecido = aguardando</p>`;
+}
+
+/* ajuda: dicas "?" e perguntas frequentes */
+const Q=k=>`<button class="q" data-q="${k}" aria-label="O que é isso?">?</button>`;
+const TIPS={
+ coracoes:["Corações e porcentagem","<p>Cada coração é uma missão. Ele fica vermelho ❤️ quando você termina <b>todas</b> as tarefas daquela missão.</p><p>A porcentagem é quanto da semana já foi feito, contando todas as tarefas juntas.</p>"],
+ premio:["Prêmio","<p>Vocês combinam um prêmio e escrevem aqui. Quando a barra chegar a 100%, o prêmio é seu. 🎁</p><p>Pode ser um café, um passeio, um docinho… vocês escolhem.</p>"],
+ tipos:["Tarefas por tipo","<p>Junta as tarefas que faltam de <b>todas</b> as missões, separadas por tipo (sem fala, com fala, narrações…) ou por look.</p><p>Serve para economizar tempo: vestiu o look? Grave tudo dele de uma vez. Achou um canto quieto? Faça todas as narrações juntas.</p>"],
+ banco:["♻️ Vai pro banco","<p>Esta cena também serve para outros vídeos do ano. Depois de usada no post, ela fica guardada no repositório e a gente reaproveita.</p><p>Por isso vale capricho: luz boa e celular firme.</p>"],
+ prazos:["Prazos","<p>Cada missão tem um dia para ficar pronta, para dar tempo de editar antes do post.</p><p>O 🔔 lá em cima avisa quando o prazo está chegando ou se alguma passou. Passou do prazo? Tudo bem: faça assim que der, ela continua valendo.</p>"]};
+const FAQ=[
+ ["Gravar",[
+  ["Como eu gravo uma tarefa?","<ol><li>Toque numa <b>missão</b>.</li><li>Na tarefa, toque em <b>🎥 Gravar</b> (ou 🎙️ Gravar voz, 📷 Tirar foto).</li><li>A câmera abre. Grave e confirme no ✓ da câmera.</li><li>De volta à Claquete, toque no botão verde <b>✓ Concluir tarefa</b>.</li></ol><p>Pronto: o arquivo vai para a pasta Downloads já com o nome certo, e a tarefa ganha um ❤️.</p>"],
+  ["Já gravei antes, com a câmera do celular","<p>Toque em <b>🖼 Da galeria</b>, escolha o vídeo e depois toque em <b>✓ Concluir tarefa</b>. Dá para escolher vários de uma vez.</p>"],
+  ["Gravei errado. Como regravo?","<p>É só gravar de novo na mesma tarefa. A Claquete guarda as duas: a segunda vai com <b>_2</b> no fim do nome, a terceira com <b>_3</b>. Na edição a gente escolhe a melhor.</p>"],
+  ["Marquei sem querer, ou fiz fora do app","<p>Toque no coração da tarefa: 🤍 vira ❤️ (feito) e ❤️ vira 🤍 (desfaz). Não apaga nenhum arquivo.</p>"],
+  ["Como leio o texto enquanto gravo?","<p>Nas falas e narrações, toque em <b>📜 Ler em tela cheia</b>. Use <b>A+</b> e <b>A−</b> para mudar o tamanho da letra e <b>✕</b> para fechar.</p>"],
+  ["Onde vejo o roteiro do post?","<p>Dentro da missão, ou num dia do <b>📅 Calendário</b>, toque em <b>📖 Ver o roteiro</b>. Ele abre com as cenas, as falas, o texto na tela e a legenda.</p>"]]],
+ ["Arquivos",[
+  ["Onde ficam os vídeos que eu salvei?","<ol><li>Abra o app <b>Meus Arquivos</b> do Samsung.</li><li>Toque em <b>Downloads</b>.</li><li>Os arquivos estão lá, com nomes como <b>1223_teaser_vinheta.mp4</b>.</li></ol><p>O vídeo original também continua na Galeria.</p>"],
+  ["Como mando direto para o Drive?","<ol><li>Depois de gravar, toque em <b>📤 Compartilhar</b> (aparece junto do botão verde e também na tarefa já concluída).</li><li>Escolha <b>Drive</b> (ou WhatsApp, e-mail…).</li><li>No Drive, escolha a pasta e toque em <b>Salvar</b>.</li></ol><p>O nome certo vai junto. A cópia em Downloads continua lá.</p>"]]],
+ ["Organização",[
+  ["O que são missões e tarefas?","<p>A <b>missão</b> é um bloco de gravação, com um look e um tempo (ex.: 25 min). Ela é feita de várias <b>tarefas</b>: cada cena, fala ou foto é uma tarefa.</p><p>Terminou todas as tarefas? A missão vira um ❤️ na barra.</p>"],
+  ["Corações, porcentagem e prêmio",TIPS.coracoes[1]+TIPS.premio[1]],
+  ["Tarefas por tipo",TIPS.tipos[1]],
+  ["O que é ♻️ vai pro banco?",TIPS.banco[1]],
+  ["Como crio uma tarefa minha?","<ol><li>Vá em <b>🗂 Repositório</b>.</li><li>Toque em <b>＋ Adicionar tarefa</b>.</li><li>Escolha o tipo, escreva um título curto e, se quiser, os detalhes.</li><li>Toque em <b>💾 Salvar tarefa</b>.</li></ol><p>Ela aparece em <b>✍️ Minhas tarefas</b>. Para apagar, toque em 🗑 duas vezes.</p>"],
+  ["Tarefas real life de um look","<p>No <b>🗂 Repositório</b>, toque em <b>👗 Tarefas real life de um look</b>, escreva o nome do look e a Claquete cria 5 tarefas para gravar quando você estiver usando a peça de verdade: chegando, em movimento, um detalhe, vivendo o momento e um take coringa.</p>"],
+  ["Temas das estações","<p>No Repositório há um tema para cada estação (verão, outono, inverno, primavera). A que está acontecendo agora ganha a etiqueta <b>🌟 É a estação de agora</b>. Grave cada uma durante a própria estação.</p>"],
+  ["Como dou nota para a semana?","<ol><li>Vá em <b>🗓 Semanas</b>.</li><li>Na semana, toque em <b>📝 Como foi?</b>.</li><li>Escolha uma nota de 0 a 5, escreva uma palavra e toque em <b>💾 Guardar</b>.</li></ol>"],
+  ["O que é cada aviso do 🔔?","<ul><li>⏰ <b>Passou do prazo</b>: uma missão atrasou.</li><li>🔔 / 🗓 <b>Prazo chegando</b>: hoje, amanhã ou em 2 dias.</li><li>🎬 <b>Post perto</b>: um post dos próximos 3 dias ainda tem tarefa para gravar.</li><li>📝 <b>Como foi?</b>: a semana acabou e falta a sua nota.</li><li>✨ <b>Oportunidade</b>: falta pouco para completar um tema do repositório.</li><li>💡 <b>Dica do dia</b>.</li></ul><p>Toque no aviso para ir direto.</p>"]]],
+ ["Problemas",[
+  ["Apareceu a versão antiga","<p>Feche a Claquete (arraste para cima e tire da lista de apps abertos) e abra de novo. Precisa de internet nessa hora.</p>"],
+  ["A câmera abriu e, quando voltei, a tela mudou","<p>A Claquete volta para a mesma missão. Se o botão verde não aparecer, o celular fechou o app enquanto a câmera estava aberta: use <b>🖼 Da galeria</b> e escolha o vídeo que acabou de gravar.</p>"],
+  ["Esqueci a senha","<p>Chame o Ramon. 💗 A senha só é pedida uma vez em cada celular.</p>"]]]];
+function ajudaPage(){
+  return `<button class="back" data-back="1">← Voltar</button><h2 class="sec">❓ Ajuda</h2><p class="lhint">Toque numa pergunta para ver a resposta. Os botões com <b>?</b> espalhados pelo app explicam cada parte.</p><div class="faq">`+
+  FAQ.map(([g,L])=>`<h3>${g}</h3>`+L.map(([q,a])=>`<details><summary>${q}</summary>${a}</details>`).join("")).join("")+
+  `</div><p class="note">Claquete v${esc(D.versao||"")} · Não achou? Chame o Ramon.</p>`}
+
+/* roteiros: markdown simples -> html */
+function inl(t){return esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(^|[^*])\*([^*]+?)\*/g,"$1<i>$2</i>").replace(/`(.+?)`/g,"<code>$1</code>")}
+function md(src){
+  const L=src.split("\n");let h="",i=0;
+  while(i<L.length){let l=L[i];
+    if(!l.trim()){i++;continue}
+    if(/^#{2,4} /.test(l)){h+=`<h3>${inl(l.replace(/^#+ /,""))}</h3>`;i++;continue}
+    if(l.startsWith("|")){const rows=[];while(i<L.length&&L[i].startsWith("|")){rows.push(L[i]);i++}
+      const cells=r=>r.trim().replace(/^\||\|$/g,"").split(" | ").map(c=>c.trim());
+      const body=rows.filter((r,k)=>k!==1||!/^\|[-| ]+\|?$/.test(r));
+      const hd=cells(body[0]);
+      h+=`<div class="tbl"><table><thead><tr>${hd.map(c=>`<th>${inl(c)}</th>`).join("")}</tr></thead><tbody>${body.slice(1).map(r=>`<tr>${cells(r).map((c,k)=>`<td data-l="${esc(hd[k]||"")}">${inl(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;continue}
+    if(l.startsWith(">")){const q=[];while(i<L.length&&(L[i].startsWith(">")||!L[i].trim())){if(L[i].startsWith(">")){const t=L[i].replace(/^>\s?/,"");if(t.trim())q.push(t)}i++;if(i<L.length&&!L[i].trim()&&!(L[i+1]||"").startsWith(">"))break}
+      h+=`<blockquote>${q.map(t=>`<p>${inl(t)}</p>`).join("")}</blockquote>`;continue}
+    if(/^\s*- /.test(l)){let it="";while(i<L.length&&/^\s*- /.test(L[i])){it+=`<li>${inl(L[i].replace(/^\s*- (\[ \] )?/,""))}</li>`;i++;while(i<L.length&&!L[i].trim()&&/^\s*- /.test(L[i+1]||""))i++}
+      h+=`<ul>${it}</ul>`;continue}
+    h+=`<p>${inl(l)}</p>`;i++}
+  return h}
+const R=D.roteiros||{posts:{},semanas:{}};
+const rotBox=(title,src,open)=>`<details class="rot"${open?" open":""}><summary>${title}</summary><div class="mdbox">${md(src)}</div></details>`;
+function postDates(m){return[...new Set(m.items.map(i=>{const d=dayOfCode(i.code);return d&&d.date}).filter(Boolean))].sort()}
+function ROTS(m){return postDates(m).filter(d=>R.posts[d]).map(d=>rotBox("📖 Ver o roteiro · "+esc(R.posts[d].title),R.posts[d].md)).join("")}
+let fs=+(localStorage.getItem("claquete.fs")||30);
+function prompter(sp,code){const it=byCode(sp,code).it;$("promptT").textContent=CAT[catOf(it)].i+" "+code;$("promptX").innerHTML=hl(it.desc);$("prompt").style.setProperty("--fs",fs+"px");$("prompt").classList.add("on")}
+function itemHTML(sp,it){
+  const k=catOf(it),S=st(sp),t=S.takes[it.code]||0,ok=!!S.done[it.code],pd=pending[sp+"|"+it.code],c=esc(sp+"|"+it.code),pl=postLabel(it.code);
+  const lab=k==="narr"?"🎙️ Gravar voz":k==="foto"?"📷 Tirar foto":"🎥 Gravar";
+  return `<div class="item ${ok?"ok":""}" data-id="${c}"><div class="ihead"><div><div class="code">${CAT[k].i} ${k==="check"?"tarefa":esc(it.code)}${it.banco?" · ♻️ vai pro banco"+Q("banco"):""}${pl&&k!=="check"?" · 📅 "+esc(pl):""}</div><div class="desc">${it.title?`<b>${esc(it.title)}</b>${it.desc?"<br>":""}`:""}${hl(it.desc||"")}</div></div>
+    <button class="tick" data-t="${c}" aria-label="${ok?"Desmarcar":"Marcar como feito"}">${ok?"❤️<span class=\"conc\">Concluída</span>":"🤍"}</button></div>
+    ${k==="check"?"":`<div class="acts"><button class="btn" data-c="${c}">${lab}</button><button class="btn2" data-g="${c}">🖼 Da galeria</button>${k==="narr"||k==="fala"?`<button class="btn3" data-pr="${c}">📜 Ler em tela cheia</button>`:""}</div>`}
+    ${t?`<div class="takes">${t} ${t>1?"tentativas salvas":"tentativa salva"}</div>`:""}
+    ${it.mine?`<div style="margin-top:8px"><button class="btn3" data-del="${c}">${apagar===it.code?"Toque de novo para apagar":"🗑 Apagar tarefa"}</button></div>`:""}
+    ${pd?`<div class="pend" id="pend-${c}"><div class="pt">${pd.length>1?pd.length+" arquivos prontos":"Gravou? Agora é só concluir 👇"}</div><button class="okbtn" data-s="${c}">✓ Concluir tarefa</button><div class="fname">${pd.map(f=>esc(f.name)).join(" · ")}</div><div class="acts">${PODE_SH?`<button class="btn2" data-sh="${c}">📤 Compartilhar</button>`:""}<button class="btn3" data-x="${c}">Cancelar</button></div></div>`
+      :(RECENTES[sp+"|"+it.code]&&PODE_SH?`<div class="acts" style="margin-top:8px"><button class="btn3" data-sh="${c}">📤 Compartilhar (Drive, WhatsApp…)</button></div>`:"")}
+  </div>`;
+}
+function lookCard(sp,k,small,title,extra){const L=LOOKS[k]||LOOKS.dia;
+  return `<div class="look"><div class="lookpic">${lookThumb(sp,k)}</div><div><small>${small}</small><h2>${title}</h2><p>${extra}</p>
+  ${L.photo?`<button class="btn2" data-p="${sp}|${k}">📸 ${st(sp).looks[k]?"Trocar":"Tirar"} foto do look</button>`:""}</div></div>`}
+function mission(sp,n){
+  const m=SPACES[sp].missions.find(x=>x.n===n),L=LOOKS[m.lookKey]||LOOKS.dia,p=mPct(sp,m);
+  const posts=[...new Set(m.items.map(i=>postLabel(i.code)).filter(Boolean))];
+  let h=`<button class="back" data-back="1">← Voltar</button>`+lookCard(sp,m.lookKey,sp==="banco"?"REPOSITÓRIO LIVRE · "+esc(m.dur):`MISSÃO ${m.n} · ${esc(m.dur)}`,esc(m.title),`${L.ico} ${esc(m.look||L.tip)}${m.serve?"<br>Serve para: "+esc(m.serve):""}`)+
+   `<div>${posts.map(t=>`<span class="chip">📅 ${esc(t)}</span>`).join("")}</div><div class="falta" style="margin-top:10px">${p===100?"Tudo feito ❤️":"Falta: "+faltaTxt(falta(sp,m.items))}</div>`+ROTS(m)+`<h2 class="sec">Tarefas desta missão <span class="meta">· ${m.items.filter(i=>isDone(sp,i.code)).length} de ${m.items.length} feitas</span></h2>`;
+  ORDER.forEach(k=>{const its=m.items.filter(i=>catOf(i)===k);if(its.length)h+=`<div class="grp">${CAT[k].i} ${CAT[k].many[0].toUpperCase()+CAT[k].many.slice(1)}</div>`+its.map(it=>itemHTML(sp,it)).join("")});
+  return h;
+}
+function batch(sp,key){
+  const [t,k]=key.split(":");
+  const list=ALL[sp].filter(x=>!isDone(sp,x.it.code)||pending[sp+"|"+x.it.code]||(sp+"|"+x.it.code)===view.keep).filter(x=>t==="c"?catOf(x.it)===k:x.m.lookKey===k);
+  let h=`<button class="back" data-back="1">← Voltar</button>`+(t==="c"?`<div class="look solo"><div><small>TAREFAS POR TIPO</small><h2>${CAT[k].i} ${CAT[k].title}</h2><p>${CAT[k].hint}</p></div></div>`
+   :lookCard(sp,k,"TAREFAS POR TIPO",`${esc((LOOKS[k]||LOOKS.dia).name)}: tudo o que falta`,esc((LOOKS[k]||LOOKS.dia).tip)+" Vista uma vez e grave tudo em sequência."));
+  if(!list.length)h+=`<p class="falta">Nada faltando aqui. ❤️</p>`;
+  let last=null;list.forEach(x=>{if(x.m!==last){last=x.m;const L=LOOKS[x.m.lookKey]||LOOKS.dia;h+=`<div class="mtitle">${sp==="banco"?"":"Missão "+x.m.n+" · "}${esc(x.m.title)} · ${L.ico} ${esc(L.name)}</div>`}h+=itemHTML(sp,x.it)});
+  return h;
+}
+function render(){
+  head();
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===view.tab));
+  let h;
+  if(view.notif)h=notifPage();else if(view.ajuda)h=ajudaPage();else if(view.rl)h=rlForm();else if(view.add)h=addForm();else if(view.m)h=mission(view.sp,view.m);else if(view.l)h=batch(view.sp,view.l);
+  else h=view.tab==="banco"?banco():view.tab==="cal"?cal():view.tab==="semanas"?semanas():agora();
+  $("main").innerHTML=h;
+  try{const{tab,week,sp,m,l}=view,f=view.from?{tab:view.from.tab,week:view.from.week}:undefined;sessionStorage.setItem("claquete.view",JSON.stringify({tab,week,sp,m,l,from:f}))}catch(e){}
+  if(view.tab==="semanas"&&!view.m&&!view.l&&fbOpen==null&&view.scroll!==false){view.scroll=false;const c=document.querySelector(".wk.now");if(c)setTimeout(()=>c.scrollIntoView({block:"center"}),30)}
+}
+const extOf=(f,cat)=>{const m=/\.([a-z0-9]+)$/i.exec(f.name||"");if(m)return m[1].toLowerCase();const t=f.type||"";return t.includes("mp4")?"mp4":t.includes("quicktime")?"mov":t.includes("jpeg")?"jpg":t.includes("png")?"png":t.includes("webm")?"webm":cat==="narr"?"m4a":cat==="foto"?"jpg":"mp4"};
+let pick=null;
+const split=v=>{const i=v.indexOf("|");return[v.slice(0,i),v.slice(i+1)]};
+function openPicker(v,camera){
+  const[sp,code]=split(v),it=byCode(sp,code).it,k=catOf(it),f=$("fileIn");pick=v;
+  f.accept=k==="narr"?"audio/*":k==="foto"?"image/*":"video/*";f.multiple=!camera;
+  if(camera)f.setAttribute("capture",it.block==="fala"?"user":"environment");else f.removeAttribute("capture");
+  f.value="";f.click();
+}
+$("fileIn").addEventListener("change",e=>{
+  const[sp,code]=split(pick),it=byCode(sp,code).it,files=[...e.target.files];if(!files.length)return;
+  let t=(st(sp).takes[code]||0)+(pending[pick]||[]).length;
+  pending[pick]=(pending[pick]||[]).concat(files.map(f=>{t++;return{file:f,name:code+(t>1?"_"+t:"")+"."+extOf(f,catOf(it))}}));
+  fica(pick,false);const pb=document.getElementById("pend-"+pick);if(pb)setTimeout(()=>pb.scrollIntoView({block:"center",behavior:"smooth"}),60);
+});
+/* mantém a tela no mesmo lugar depois de concluir e destaca a próxima tarefa */
+const itemEl=v=>document.querySelector(`.item[data-id="${CSS.escape(v)}"]`);
+function fica(v,proxima){
+  const a=itemEl(v),top=a?a.getBoundingClientRect().top:null;
+  render();
+  const b=itemEl(v);if(!b)return;
+  if(top!=null)window.scrollTo(0,window.scrollY+b.getBoundingClientRect().top-top);
+  if(!proxima)return;
+  b.classList.add("flash");
+  const todos=[...document.querySelectorAll(".item")],i=todos.indexOf(b);
+  const nx=todos.slice(i+1).concat(todos.slice(0,i)).find(e=>!e.classList.contains("ok"));
+  if(nx){nx.classList.add("next");setTimeout(()=>nx.scrollIntoView({block:"nearest",behavior:"smooth"}),350)}
+}
+const RECENTES={};
+const PODE_SH=!!(navigator.canShare&&window.File);
+async function compartilhar(v){
+  const list=pending[v]||RECENTES[v]||[];if(!list.length)return;
+  const files=list.map(p=>new File([p.file],p.name,{type:p.file.type||""}));
+  if(!navigator.canShare||!navigator.canShare({files})){toast("Este celular não deixa compartilhar daqui. O arquivo fica em Downloads.");return}
+  try{await navigator.share({files,title:files[0].name});toast("Enviado ✨ O nome certo foi junto.")}catch(e){if(e&&e.name!=="AbortError")toast("Não deu para compartilhar agora. Tente de novo.")}
+}
+function saveItem(v){
+  const[sp,code]=split(v),x=byCode(sp,code),list=pending[v]||[],S=st(sp);
+  list.forEach((p,k)=>setTimeout(()=>{const u=URL.createObjectURL(p.file),a=document.createElement("a");a.href=u;a.download=p.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)},k*700));
+  S.takes[code]=(S.takes[code]||0)+list.length;S.done[code]=true;RECENTES[v]=list;delete pending[v];save(sp);view.keep=v;fica(v,true);
+  toast(mPct(sp,x.m)===100?`${sp==="banco"?"Tema":"Missão "+x.m.n} completo! ❤️ Mais um coração na barra.`:"Salvo na pasta Downloads com o nome certo ✨");
+}
+let lookTarget=null;
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset;
+  if(d.tab){pending={};view={tab:d.tab,week:view.week};render();scrollTo(0,0)}
+  else if(d.w!==undefined&&d.w!==""){pending={};view={tab:"agora",week:+d.w};render();scrollTo(0,0)}
+  else if(d.m){const[sp,n]=split(d.m);pending={};view={tab:view.tab,week:sp==="banco"?view.week:+sp.slice(1),sp,m:+n,from:view};render();scrollTo(0,0)}
+  else if(d.l){const[sp,k]=split(d.l);pending={};view={tab:view.tab,week:view.week,sp,l:k,from:view};render();scrollTo(0,0)}
+  else if(d.back){const f=view.from||{tab:"agora",week:view.week};view={tab:f.tab,week:f.week};render();scrollTo(0,0)}
+  else if(d.cal){calM=[calM[0],calM[1]+(+d.cal)];if(calM[1]<0)calM=[calM[0]-1,11];if(calM[1]>11)calM=[calM[0]+1,0];render()}
+  else if(d.d){calSel=d.d;render()}
+  else if(d.c)openPicker(d.c,true);
+  else if(d.g)openPicker(d.g,false);
+  else if(d.s)saveItem(d.s);
+  else if(d.x){delete pending[d.x];render()}
+  else if(d.t){const[sp,code]=split(d.t),x=byCode(sp,code),S=st(sp);S.done[code]=!S.done[code];save(sp);view.keep=d.t;fica(d.t,S.done[code]);if(S.done[code]&&mPct(sp,x.m)===100)toast("Completo! ❤️")}
+  else if(d.p){lookTarget=split(d.p);$("lookIn").value="";$("lookIn").click()}
+  else if(d.nova){nova={tipo:"sem"};pending={};view={tab:"banco",week:view.week,add:1,from:{tab:"banco",week:view.week}};render();scrollTo(0,0)}
+  else if(d.tipo){nova.t=$("novaT").value;nova.d=$("novaD").value;nova.tipo=d.tipo;render()}
+  else if(d.salvanova){const t=$("novaT").value.trim(),dd=$("novaD").value.trim();if(!t){toast("Escreva um título curto.");$("novaT").focus();return}
+    let code="LIVRE_"+slug(t),k=2;while(ALL.banco.some(x=>x.it.code===code))code="LIVRE_"+slug(t)+"-"+(k++);
+    LIVRE.push(Object.assign({code,title:t,desc:dd,banco:false,mine:1},TIPOS[nova.tipo]));syncLivre();nova={tipo:"sem"};
+    view={tab:"banco",week:view.week,sp:"banco",m:99,from:{tab:"banco",week:view.week}};render();scrollTo(0,0);toast("Tarefa criada ✨")}
+  else if(d.del){const code=split(d.del)[1];if(apagar!==code){apagar=code;render();return}apagar=null;LIVRE=LIVRE.filter(x=>x.code!==code);syncLivre();
+    view=LIVRE.length?view:{tab:"banco",week:view.week};render();toast("Tarefa apagada")}
+  else if(d.fb!==undefined){fbOpen=fbOpen===+d.fb?null:+d.fb;fbNota=null;render()}
+  else if(d.nota!==undefined){const fr=$("fbF").value;fbNota=+d.nota;render();$("fbF").value=fr}
+  else if(d.fbx){fbOpen=null;fbNota=null;render()}
+  else if(d.fbsave){const n=+d.fbsave,S=st("s"+n),old=S.fb||{};const nota=fbNota??old.nota;if(nota==null){toast("Escolha uma nota de 0 a 5.");return}
+    S.fb={nota,frase:$("fbF").value.trim(),em:TODAY};save("s"+n);fbOpen=null;fbNota=null;render();toast("Obrigada! Nota guardada 💗")}
+  else if(d.notif){pending={};view={tab:view.tab,week:view.week,notif:1,from:{tab:view.tab,week:view.week}};render();head();scrollTo(0,0)}
+  else if(d.conta)toast("Em breve: sua conta e as configurações ⚙️ A ajuda está no ❓");
+  else if(d.ajuda){pending={};view={tab:view.tab,week:view.week,ajuda:1,from:{tab:view.tab,week:view.week}};render();scrollTo(0,0)}
+  else if(d.q){const x=TIPS[d.q];if(x){$("sheetT").textContent=x[0];$("sheetX").innerHTML=x[1];$("sheet").classList.add("on")}}
+  else if(d.sclose)$("sheet").classList.remove("on");
+  else if(d.sh)compartilhar(d.sh);
+  else if(d.rl){pending={};view={tab:"banco",week:view.week,rl:1,from:{tab:"banco",week:view.week}};render();scrollTo(0,0)}
+  else if(d.rlsave){const nome=$("rlN").value.trim();if(!nome){toast("Escreva o nome do look.");$("rlN").focus();return}
+    const MO=(D.modelos&&D.modelos.reallife)||{tarefas:[]},base="LIVRE_rl-"+slug(nome).slice(0,24);
+    MO.tarefas.forEach(t=>{let code=base+"_"+t.slug,k=2;while(ALL.banco.some(x=>x.it.code===code)||LIVRE.some(x=>x.code===code))code=base+"-"+(k++)+"_"+t.slug;
+      LIVRE.push({code,title:nome+" · "+t.slug.replace(/-/g," "),desc:t.desc,banco:!!t.banco,block:t.block,kind:t.kind,mine:1})});
+    syncLivre();view={tab:"banco",week:view.week,sp:"banco",m:99,from:{tab:"banco",week:view.week}};render();scrollTo(0,0);toast(MO.tarefas.length+" tarefas real life criadas 👗")}
+  else if(d.pr)prompter(...split(d.pr));
+  else if(d.pclose)$("prompt").classList.remove("on");
+  else if(d.fs){fs=Math.max(18,Math.min(56,fs+4*(+d.fs)));try{localStorage.setItem("claquete.fs",fs)}catch(e){}$("prompt").style.setProperty("--fs",fs+"px")}
+});
+$("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")$("sheet").classList.remove("on")});
+document.addEventListener("change",e=>{const b=e.target.dataset&&e.target.dataset.b;if(b){const[sp,i]=split(b);st(sp).bonus[i]=e.target.checked;save(sp)}});
+document.addEventListener("input",e=>{const p=e.target.dataset&&e.target.dataset.prize;if(p){st(p).prize=e.target.value;save(p)}});
+$("lookIn").addEventListener("change",e=>{
+  const f=e.target.files[0];if(!f||!lookTarget)return;const[sp,k]=lookTarget,img=new Image(),u=URL.createObjectURL(f);
+  img.onload=()=>{const c=document.createElement("canvas"),s=Math.min(1,360/Math.max(img.width,img.height));c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);st(sp).looks[k]=c.toDataURL("image/jpeg",.8);URL.revokeObjectURL(u);save(sp);render();toast("Foto do look guardada 📸")};
+  img.src=u;
+});
+render();
+if(VOLTA_Y)setTimeout(()=>scrollTo(0,VOLTA_Y),40);
+let yT;addEventListener("scroll",()=>{clearTimeout(yT);yT=setTimeout(()=>{try{sessionStorage.setItem("claquete.y",String(Math.round(scrollY)))}catch(e){}},200)},{passive:true});
+if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
+}
+</script>
+<script>
+(function(){
+const KEY="claquete.chave";
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().replace(/\s+/g," ");
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const tob64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+const E=document.getElementById("lockE"),B=document.getElementById("lockB"),P=document.getElementById("lockP");
+let pack=null;
+async function getPack(){if(!pack){const r=await fetch("dados.cripto?"+Date.now(),{cache:"no-store"}).catch(()=>fetch("dados.cripto"));if(!r.ok)throw new Error("sem dados");pack=await r.json()}return pack}
+async function abrir(raw,k){const key=await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(k.iv)},key,b64(k.ct));return JSON.parse(new TextDecoder().decode(pt))}
+async function derivar(senha,k){const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(norm(senha)),"PBKDF2",false,["deriveBits"]);return crypto.subtle.deriveBits({name:"PBKDF2",salt:b64(k.salt),iterations:k.iter,hash:"SHA-256"},base,256)}
+function entrar(D){document.body.classList.remove("locked");startApp(D)}
+function trancado(msg){document.body.classList.add("locked");if(msg)E.textContent=msg;setTimeout(()=>P.focus(),50)}
+async function inicio(){
+  let k;try{k=await getPack()}catch(e){return trancado("Sem internet agora. Abra de novo quando tiver sinal.")}
+  try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.salt===k.salt){return entrar(await abrir(b64(s.raw),k))}}catch(e){}
+  trancado("");
+}
+document.getElementById("lockF").addEventListener("submit",async ev=>{
+  ev.preventDefault();E.textContent="";if(!P.value.trim()){E.textContent="Digite a senha.";return}
+  B.disabled=true;B.textContent="Abrindo…";
+  try{const k=await getPack(),raw=await derivar(P.value,k),D=await abrir(raw,k);
+    try{localStorage.setItem(KEY,JSON.stringify({salt:k.salt,raw:tob64(raw)}))}catch(e){}
+    P.value="";entrar(D);
+  }catch(e){E.textContent=pack?"Senha não confere. Tente de novo.":"Sem internet agora. Tente de novo com sinal.";B.disabled=false;B.textContent="Entrar"}
+});
+document.body.classList.add("locked");
+inicio();
+})();
+</script>
+</body>
+</html>
