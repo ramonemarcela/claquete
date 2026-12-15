@@ -122,7 +122,10 @@ textarea.fld{resize:vertical}
 .grp{font-weight:700;margin:18px 0 8px;font-size:15px}
 .mtitle{font-size:13px;font-weight:700;color:var(--car);margin:16px 0 6px}
 .item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
-.item.ok{border-color:var(--car);box-shadow:inset 4px 0 0 var(--car)}
+.item.ok{background:#E9E7E4;border-color:#CFCAC4;box-shadow:inset 4px 0 0 var(--car)}
+.item.ok .code,.item.ok .desc{color:#8C8680}
+.item.ok .ihead .tick{display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0;font-size:24px}
+.conc{font-size:11px;font-weight:700;color:#5F5A55;background:#fff;border:1px solid #CFCAC4;border-radius:999px;padding:2px 8px;white-space:nowrap}
 .ihead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .code{font-size:12px;color:var(--soft);font-weight:600;word-break:break-all}
 .desc{margin:4px 0 10px}
@@ -515,7 +518,7 @@ function itemHTML(sp,it){
   const k=catOf(it),S=st(sp),t=S.takes[it.code]||0,ok=!!S.done[it.code],pd=pending[sp+"|"+it.code],c=esc(sp+"|"+it.code),pl=postLabel(it.code);
   const lab=k==="narr"?"🎙️ Gravar voz":k==="foto"?"📷 Tirar foto":"🎥 Gravar";
   return `<div class="item ${ok?"ok":""}" data-id="${c}"><div class="ihead"><div><div class="code">${CAT[k].i} ${k==="check"?"tarefa":esc(it.code)}${it.banco?" · ♻️ vai pro banco"+Q("banco"):""}${pl&&k!=="check"?" · 📅 "+esc(pl):""}</div><div class="desc">${it.title?`<b>${esc(it.title)}</b>${it.desc?"<br>":""}`:""}${hl(it.desc||"")}</div></div>
-    <button class="tick" data-t="${c}" aria-label="${ok?"Desmarcar":"Marcar como feito"}">${ok?"❤️":"🤍"}</button></div>
+    <button class="tick" data-t="${c}" aria-label="${ok?"Desmarcar":"Marcar como feito"}">${ok?"❤️<span class=\"conc\">Concluída</span>":"🤍"}</button></div>
     ${k==="check"?"":`<div class="acts"><button class="btn" data-c="${c}">${lab}</button><button class="btn2" data-g="${c}">🖼 Da galeria</button>${k==="narr"||k==="fala"?`<button class="btn3" data-pr="${c}">📜 Ler em tela cheia</button>`:""}</div>`}
     ${t?`<div class="takes">${t} ${t>1?"tentativas salvas":"tentativa salva"}</div>`:""}
     ${it.mine?`<div style="margin-top:8px"><button class="btn3" data-del="${c}">${apagar===it.code?"Toque de novo para apagar":"🗑 Apagar tarefa"}</button></div>`:""}
