@@ -293,7 +293,7 @@ const CAT={sem:{i:"🔇",one:"cena sem fala",many:"cenas sem fala",title:"Cenas 
  check:{i:"✅",one:"tarefa simples",many:"tarefas simples",title:"Tarefas simples que faltam",hint:"Sem câmera: é só fazer e ticar."}};
 const ORDER=["sem","fala","narr","foto","check"];
 const SEASON={"Verão":"☀️","Outono":"🍂","Inverno":"❄️","Primavera":"🌸","Preparação":"✨"};
-const TYPEI={"Reel":"🎬","Carrossel":"🖼","Quinta da Bossa":"💍","Look com Bossa":"👗","Conexão":"💬","Peça Testemunha":"🤍","Reel não falado":"🎞","Edição":"✂️","Aprovar":"✔️","Réveillon":"✨","Agenda":"🗓","Dia Grande 2":"🎥","No ar":"📣"};
+const TYPEI={"Reel":"🎬","Reel + Conexão":"🎬","Reel + Carrossel":"🎬","Carrossel":"🖼","Quinta da Bossa":"💍","Look com Bossa":"👗","Conexão":"💬","Peça Testemunha":"🤍","Reel não falado":"🎞","Edição":"✂️","Aprovar":"✔️","Réveillon":"✨","Agenda":"🗓","Dia Grande 2":"🎥","No ar":"📣"};
 const MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 const DOW=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
 const pad=n=>String(n).padStart(2,"0");
@@ -456,10 +456,11 @@ function semanas(){
 }
 const PV=D.previas||{},IMG=D.imgs||{};
 const it_=t=>esc(t).replace(/\*(.+?)\*/g,"<em>$1</em>");
-function previa(s){const v=PV[s];if(!v)return"";const car=v.tipo==="Carrossel"||v.tipo==="Foto",n=v.q.length;
+const previa=s=>PV[s]?[PV[s],...(PV[s].mais||[])].map(v=>previa1(s,v)).join(""):"";
+function previa1(s,v){const car=v.tipo==="Carrossel"||v.tipo==="Foto",n=v.q.length;
   const IC={"Reel":"🎬 Vídeo (Reel)","Reel sem fala":"🎞 Vídeo curto, sem fala","Carrossel":`🖼 Carrossel · ${n} lâminas`,"Foto":"📷 Foto com texto"};
   const quando=s<TODAY?"Já foi ao ar":s===TODAY?"No ar hoje":"Vai ao ar "+DOW[parse(s).getDay()].toLowerCase()+" "+br(s);
-  return `<div class="noar">📣 ${quando.toUpperCase()}${v.hora?" · "+v.hora:""}</div><span class="selo ${v.real?"ok":""}">${v.real?"✓ Post pronto: as imagens são de verdade":"✨ Prévia da ideia: ainda não é o post final"}</span>
+  return `<div class="noar">📣 ${quando.toUpperCase()}${v.hora?" · "+v.hora:""}${v.nome?" · "+esc(v.nome):""}</div><span class="selo ${v.real?"ok":""}">${v.real?"✓ Post pronto: as imagens são de verdade":"✨ Prévia da ideia: ainda não é o post final"}</span>
   <div class="ig ${car?"quatro":""}"><div class="igh"><div class="av">M</div><div><b>marvargasmg</b><span class="meta">${IC[v.tipo]}${v.dur?" · "+v.dur:""}</span></div></div>
   <div class="fita" tabindex="0" aria-label="Prévia do post, arraste para o lado">${v.q.map((q,i)=>`<figure class="qd"><div class="tela ${q.img?"im":q.cor||""}">${q.img?`<img src="${IMG[q.img]}" alt="${esc(q.d||"Lâmina "+(i+1))}">`:""}${q.capa?`<div class="cp"><u>${esc(q.capa.e)}</u><em>${esc(q.capa.a)}</em><strong>${esc(q.capa.b)}</strong><span>#${q.capa.n}</span></div>`:q.t?`<div class="tx">${it_(q.t)}</div>`:""}<span class="pl">${car?"":i===0?"▶ ":""}${i+1}/${n}</span></div>${q.d?`<figcaption>${esc(q.d)}</figcaption>`:""}</figure>`).join("")}</div>
   <div class="igl"><p class="meta">👉 Arraste para o lado para ver ${car?"as lâminas":"as cenas, na ordem do vídeo"}.${v.nota?" "+esc(v.nota):""}</p><p class="curta" style="margin-top:8px"><b>marvargasmg</b> ${esc(v.leg)}</p><details><summary>Ver a legenda inteira${v.prop?" (proposta, para você aprovar)":""}</summary><p>${esc(v.leg)}</p></details></div></div>`}
